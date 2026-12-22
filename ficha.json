@@ -1,0 +1,418 @@
+{
+  "ficha": 1,
+  "gerado": "2026-12-22T13:58:18.767Z",
+  "origem": "docs/FICHA-LP.md",
+  "padrao": "2.8.0",
+  "cliente": "PROFILTRO",
+  "produto": "Filtração e drenos",
+  "composicao": [
+    "vitrine",
+    "identificar",
+    "aplicacoes",
+    "diferenciais"
+  ],
+  "site": {
+    "brand": "Profiltro Microfiltração de Gases e Líquidos",
+    "brandShort": "PROFILTRO",
+    "product": "Filtros e drenos para ar comprimido",
+    "context": "especificação, compra e reposição",
+    "url": "https://lp-01-profiltro.vercel.app/",
+    "address": "Av. Dr. Paulo Moutram, 333 - Jardim Paulista I, Jundiaí - SP",
+    "privacyUrl": "https://www.profiltro.com.br/politica-privacidade-br",
+    "whatsapp": "",
+    "shortcodes": {
+      "chat": "[atendimento_chat id=\"default\"]",
+      "form": "[atendimento_form id=\"default-form\"]"
+    }
+  },
+  "campanha": {
+    "negatives": [
+      "purificador doméstico",
+      "filtro torneira",
+      "ar condicionado residencial",
+      "filtro cabine carro",
+      "filtro óleo motor",
+      "compressor portátil",
+      "compressor odontológico",
+      "filtro piscina"
+    ],
+    "forbidden": [
+      "exclusivo",
+      "exclusiva",
+      "distribuidor autorizado",
+      "distribuidora autorizada",
+      "representante oficial",
+      "garantia de 10 anos",
+      "vida útil de 12 meses",
+      "garantia de vida útil",
+      "mais de 99% da água condensada",
+      "35 anos",
+      "atendem a todos os requisitos das normas internacionais"
+    ],
+    "mainKeyword": "filtro ar comprimido",
+    "areaAtendida": "estado de São Paulo",
+    "onde": "selo do hero, selo da cotação e texto da cotação",
+    "familias": [
+      {
+        "nome": "produto",
+        "termos": [
+          "filtro ar comprimido",
+          "filtro coalescente Parker",
+          "dreno ar comprimido",
+          "dreno automático condensado"
+        ],
+        "responde": "vitrine"
+      },
+      {
+        "nome": "modelo",
+        "termos": [
+          "OIL-X filtro",
+          "separador condensado WS",
+          "Hyperdrain",
+          "dreno eletrônico perda zero"
+        ],
+        "responde": "vitrine"
+      },
+      {
+        "nome": "aplicacao",
+        "termos": [
+          "filtro carvão ativado ar comprimido"
+        ],
+        "responde": "vitrine"
+      },
+      {
+        "nome": "reposicao",
+        "termos": [
+          "elemento filtrante Parker"
+        ],
+        "responde": "especificacoes"
+      },
+      {
+        "nome": "marca",
+        "termos": [
+          "filtro coalescente Parker",
+          "dreno Parker",
+          "elemento filtrante Parker"
+        ],
+        "responde": "vitrine"
+      },
+      {
+        "nome": "cotacao",
+        "termos": [
+          "variantes com fornecedor",
+          "variantes com cotação"
+        ],
+        "responde": "identificar"
+      },
+      {
+        "nome": "preco",
+        "termos": [
+          "variantes com preço"
+        ],
+        "responde": null
+      }
+    ]
+  },
+  "publico": [
+    "Manutenção e PCM",
+    "Utilidades",
+    "Engenharia de processos",
+    "Qualidade",
+    "Compras"
+  ],
+  "marcas": {
+    "usarLogos": true,
+    "nomes": [
+      "Parker Hannifin",
+      "domnick hunter"
+    ],
+    "autorizacao": "informada pelo usuário (o cliente tem autorização); documento ainda não anexado"
+  },
+  "tokens": {
+    "padrao": true
+  },
+  "conteudo": {
+    "title": "Filtro de ar comprimido e drenos Parker | PROFILTRO",
+    "description": "Filtro de ar comprimido Parker OIL-X, separador WS, carvão ativado e drenos Hyperdrain. Seleção técnica e cotação para indústrias de todo o estado de SP.",
+    "hero": {
+      "eyebrow": "Filtração industrial em Jundiaí, SP",
+      "title": "Filtro de ar comprimido e drenos Parker para a sua indústria",
+      "text": "Separadores WS, filtros OIL-X pré e pós, carvão ativado e drenos Hyperdrain, com seleção técnica para a sua aplicação.",
+      "pill": "Atendimento B2B",
+      "points": [
+        {
+          "icon": "layers",
+          "line1": "Soluções Parker",
+          "line2": "OIL-X e Hyperdrain"
+        },
+        {
+          "icon": "clock",
+          "line1": "41 anos de",
+          "line2": "experiência acumulada"
+        },
+        {
+          "icon": "pin",
+          "line1": "Atendimento em",
+          "line2": "todo o estado de SP"
+        }
+      ],
+      "ctaSecundario": "Enviar código do elemento",
+      "notice": "Atendimento somente para indústrias. Não atendemos uso residencial nem automotivo."
+    },
+    "quote": {
+      "eyebrow": "Solicite sua cotação",
+      "title": "Informe os dados da aplicação e solicite uma cotação técnica.",
+      "text": "Atendimento B2B para especificação e reposição conforme a necessidade, em todo o estado de São Paulo.",
+      "trust": [
+        {
+          "icon": "sliders",
+          "label": "Seleção técnica"
+        },
+        {
+          "icon": "factory",
+          "label": "Atendimento B2B"
+        },
+        {
+          "icon": "pin",
+          "label": "Atendimento em todo o estado de SP"
+        }
+      ]
+    }
+  },
+  "secoes": {
+    "vitrine": {
+      "dataExport": "showcase",
+      "data": "vitrine.ts",
+      "conteudo": {
+        "eyebrow": "Soluções Parker",
+        "title": "Filtros e drenos Parker para ar comprimido",
+        "text": "Separadores, filtros coalescentes, carvão ativado e drenos de condensado para tratar o ar da saída do compressor ao ponto de uso.",
+        "groups": [
+          {
+            "id": "oil-x",
+            "label": "Filtração OIL-X",
+            "text": "Controle de óleo, água e partículas conforme a aplicação.",
+            "logo": "Parker domnick hunter"
+          },
+          {
+            "id": "hyperdrain",
+            "label": "Drenos Hyperdrain",
+            "text": "Drenagem de condensado conforme a instalação.",
+            "logo": "Parker domnick hunter"
+          }
+        ],
+        "items": [
+          {
+            "id": "ws",
+            "group": "oil-x",
+            "title": "Separador de condensado WS",
+            "description": "Separa líquidos a granel e protege secadores e filtros seguintes.",
+            "photo": "Separadores de condensado Parker WS em cinco tamanhos"
+          },
+          {
+            "id": "oil-x-pre",
+            "group": "oil-x",
+            "title": "OIL-X pré-filtros",
+            "description": "Coalescência AO/AA: reduz aerossóis de óleo, água e partículas.",
+            "photo": "Filtros coalescentes Parker OIL-X em cinco tamanhos"
+          },
+          {
+            "id": "oil-x-pos",
+            "group": "oil-x",
+            "title": "OIL-X pós-filtros",
+            "description": "Reduzem partículas secas conforme o grau e a configuração.",
+            "photo": "Filtro Parker OIL-X em corte, com o elemento filtrante à mostra"
+          },
+          {
+            "id": "ovr",
+            "group": "oil-x",
+            "title": "OVR carvão ativado",
+            "description": "Reduz vapores de óleo; exige pré-filtração antes do elemento.",
+            "photo": "Filtro de carvão ativado Parker OVR em torre"
+          },
+          {
+            "id": "acs",
+            "group": "oil-x",
+            "title": "OIL-X ACS carvão ativado",
+            "description": "Carvão ativado para tratamento complementar do vapor de óleo.",
+            "photo": "Filtros de carvão ativado Parker OIL-X ACS"
+          },
+          {
+            "id": "cdv",
+            "group": "hyperdrain",
+            "title": "CDV dreno temporizado",
+            "description": "Dreno compacto com filtro de aço inox e válvula manual de série.",
+            "photo": "Dreno temporizado Parker CDV"
+          },
+          {
+            "id": "hde-x",
+            "group": "hyperdrain",
+            "title": "HDE-X dreno eletrônico",
+            "description": "Perda zero de ar, sem programação nem calibração, com alarme.",
+            "photo": "Drenos eletrônicos Parker HDE-X em quatro tamanhos"
+          },
+          {
+            "id": "hdf",
+            "group": "hyperdrain",
+            "title": "HDF dreno mecânico",
+            "description": "Dreno de boia com perda zero de ar; dispensa energia elétrica.",
+            "photo": "Dreno mecânico de boia Parker HDF"
+          }
+        ]
+      }
+    },
+    "identificar": {
+      "dataExport": "supportPanel",
+      "data": "identificar.ts",
+      "conteudo": {
+        "eyebrow": "Suporte à especificação",
+        "title": "Quais dados enviar para a cotação?",
+        "microcopy": "Atendimento B2B para especificação e reposição",
+        "text": "Envie os parâmetros da aplicação ou o código do elemento atual. A seleção técnica parte desses dados.",
+        "items": [
+          {
+            "icon": "move",
+            "label": "Vazão",
+            "hint": "em m³/h ou cfm"
+          },
+          {
+            "icon": "target",
+            "label": "Pressão",
+            "hint": "de operação, em bar g"
+          },
+          {
+            "icon": "grid",
+            "label": "Contaminantes",
+            "hint": "óleo, água ou partículas"
+          },
+          {
+            "icon": "shield",
+            "label": "Classe requerida",
+            "hint": "pela ISO 8573-1"
+          },
+          {
+            "icon": "droplet",
+            "label": "Condensado",
+            "hint": "tipo e volume na rede"
+          },
+          {
+            "icon": "barcode",
+            "label": "Código do elemento",
+            "hint": "do filtro ou dreno atual"
+          }
+        ]
+      }
+    },
+    "aplicacoes": {
+      "dataExport": "applications",
+      "data": "aplicacoes.ts",
+      "conteudo": {
+        "eyebrow": "Seleção para seu processo",
+        "title": "Onde tratar o ar comprimido",
+        "text": "Cada ponto da rede pede um tratamento, da saída do compressor até onde o ar chega ao processo.",
+        "items": [
+          {
+            "id": "saida-compressor",
+            "label": "Saída do compressor",
+            "description": "Separação do condensado após o pós-resfriador, antes da rede.",
+            "photo": "Separadores de condensado Parker WS, roscados e flangeado"
+          },
+          {
+            "id": "protecao-secadores",
+            "label": "Proteção de secadores",
+            "description": "Pré-filtração que protege secadores de óleo e partículas.",
+            "photo": "Filtros Parker OIL-X ao lado de um secador de ar comprimido"
+          },
+          {
+            "id": "pontos-de-uso",
+            "label": "Ar em pontos de uso",
+            "description": "Pós-filtração e carvão ativado onde o ar chega ao processo.",
+            "photo": "Linha de envase com garrafas presas por garras"
+          },
+          {
+            "id": "drenagem",
+            "label": "Drenagem de filtros e secadores",
+            "description": "Remoção do condensado em filtros, secadores e reservatórios.",
+            "photo": "Drenos de condensado Parker HDE-X e HDF"
+          }
+        ]
+      }
+    },
+    "diferenciais": {
+      "dataExport": "why",
+      "data": "diferenciais.ts",
+      "conteudo": {
+        "eyebrow": "Por que a PROFILTRO",
+        "titleLines": [
+          "Condensado não pode",
+          "chegar ao processo."
+        ],
+        "text": "A água condensada causa corrosão da tubulação e danos a válvulas, cilindros e ferramentas pneumáticas. Óleo, água e partículas podem afetar equipamentos e processos.",
+        "reasons": [
+          {
+            "icon": "clock",
+            "title": "Experiência acumulada",
+            "description": "41 anos de experiência na seleção de soluções."
+          },
+          {
+            "icon": "sliders",
+            "title": "Seleção técnica",
+            "description": "Dimensionamento pela vazão e pela pressão de operação."
+          },
+          {
+            "icon": "bolt",
+            "title": "Menor perda de carga",
+            "description": "Pressão diferencial baixa reduz o consumo de energia."
+          },
+          {
+            "icon": "check",
+            "title": "Desempenho ensaiado",
+            "description": "Coalescência testada pela ISO 12500-1 e ISO 8573."
+          },
+          {
+            "icon": "droplet",
+            "title": "Drenagem sem perda",
+            "description": "Drenos HDE-X e HDF com perda zero de ar."
+          }
+        ]
+      }
+    }
+  },
+  "assets": {
+    "pendentes": []
+  },
+  "fora": {
+    "especificacoes": {
+      "veredicto": "completo",
+      "falta": null
+    },
+    "perguntas": {
+      "veredicto": "completo",
+      "falta": null
+    },
+    "linhas": {
+      "veredicto": "nao-se-aplica",
+      "falta": "a vitrine de 8 itens responde às mesmas famílias, e as duas seções competem entre si"
+    },
+    "situacoes": {
+      "veredicto": "insuficiente",
+      "falta": "o material não descreve situações de compra reativa"
+    },
+    "processo": {
+      "veredicto": "nao-se-aplica",
+      "falta": "o apoio aceita um só bloco navy e \"identificar\" está completo; as 4 etapas ainda dependem de o cliente confirmar o processo"
+    },
+    "segmentos": {
+      "veredicto": "insuficiente",
+      "falta": "os setores do briefing são hipótese de mercado, sem equipamento por setor e sem foto"
+    },
+    "clientes": {
+      "veredicto": "insuficiente",
+      "falta": "nenhuma logo de cliente autorizada e só um número com fonte"
+    },
+    "escopo": {
+      "veredicto": "nao-se-aplica",
+      "falta": "a oferta não é consolidação de compras de itens diferentes"
+    }
+  }
+}

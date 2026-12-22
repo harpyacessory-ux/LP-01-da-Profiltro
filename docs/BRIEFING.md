@@ -1,0 +1,132 @@
+# Registro da LP — PROFILTRO, filtração e drenos (LP 01)
+
+Este arquivo registra de onde veio cada coisa e onde a página se afasta do padrão, para o projeto ser retomado sem a conversa que o originou. O briefing do cliente e os originais ficam fora do repositório, que é público.
+
+## Origem
+
+| Campo                | Valor                                                                                                   |
+| -------------------- | ------------------------------------------------------------------------------------------------------- |
+| Ficha de execução    | `docs/FICHA-LP.md`, de 22/12/2026, validada por `npm run ficha`                                         |
+| Material do cliente  | Briefing organizado da LP 01 (21/12/2026) e pacote de imagens, fora do git                              |
+| Padrão               | B2 LP Starter 2.8.0. O briefing cita a 2.9.0, que não existe no starter local nem no remoto             |
+| Aprovações pendentes | Liberadas pelo responsável da agência em 22/12/2026: logo Parker, OVR, ACS, tabela OIL-X e "41 anos"    |
+| Fora desta execução  | LP 02 a LP 06 (secadores, nitrogênio, ar e gases, vapor culinário e líquidos)                           |
+| Publicação           | Vercel, projeto `lp-01-profiltro`; branch `wp-build` gerada pelo GitHub Actions para o plugin WordPress |
+
+## Campanha
+
+| Campo                   | Valor                                                                                                                                      |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Campanha                | 01 Filtração e drenos, grupos Filtração e Drenos                                                                                           |
+| Palavra-chave principal | `filtro ar comprimido`, na forma "filtro de ar comprimido": no H1 e no título da aba                                                       |
+| Área atendida           | Estado de São Paulo: hero, selo da cotação, texto da cotação e descrição para buscadores                                                   |
+| Negativas de oferta     | `campaign.negatives` em `src/data/site.ts`                                                                                                 |
+| Claims proibidos        | `campaign.forbidden` em `src/data/site.ts`; o `check:lp` falha se um deles entrar na página                                                |
+| Regras de leitura       | Sem certificação não comprovada, sem prazo ou periodicidade fixa e sem case de cliente. O `check:lp` não pega isso: depende de quem revisa |
+
+| Família                | Bloco que responde                    | Situação   |
+| ---------------------- | ------------------------------------- | ---------- |
+| produto, modelo, marca | vitrine                               | coberta    |
+| carvão ativado         | vitrine (OVR e ACS)                   | coberta    |
+| reposição              | tabela técnica e código do elemento   | coberta    |
+| fornecedor e cotação   | dados para enviar, selos e formulário | coberta    |
+| preço                  | nenhum: a página não fala de preço    | **lacuna** |
+
+## Composição
+
+`vitrine · especificacoes · identificar · aplicacoes · perguntas · diferenciais`
+
+A regra automática escolhe um bloco por fase e daria quatro seções: `vitrine`, `identificar`, `aplicacoes` e `diferenciais`. Entraram mais duas:
+
+- `especificacoes`, única que responde à família de reposição;
+- `perguntas`, que responde a Compras (prazo) e a Qualidade (contaminantes e classe).
+
+A vitrine vem antes da tabela para cada grupo de anúncio encontrar primeiro o próprio produto. Os demais blocos e o motivo de cada um ficar fora estão em `ficha.json`, campo `fora`.
+
+## Desvios do padrão
+
+Pedidos pelo briefing:
+
+| Onde                      | O que mudou                                                                                                                               |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `Hero.astro`              | Etiqueta "Atendimento B2B" e aviso de público; foto visível sob o texto, com véu mais forte à esquerda                                    |
+| `Button`, `Header`, cards | CTA é link para `#cotacao`, e não `<button class="btn-slave-whats">`: nenhum botão leva ao WhatsApp                                       |
+| `QuoteForm.astro`         | Sem o botão "Chamar no WhatsApp". A assinatura correspondente saiu do `scripts/check-lp.mjs`                                              |
+| CTA secundário            | "Enviar código do elemento", no lugar de "Identifique seu produto"                                                                        |
+| `ProductShowcase.astro`   | Cabeçalho do grupo com nome, frase e logo, porque os dois grupos são da mesma marca; colunas conforme o número de itens; âncora por grupo |
+
+Correções e ajustes de layout:
+
+| Onde                      | O que mudou                                                                                                                                     |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WhyBrand.astro`          | **Defeito da biblioteca:** faltava `data-why` na raiz, e as setas do celular não respondiam. Também: véu próprio no celular e foto sem emenda   |
+| `Layout.astro`            | **Defeito do template:** o preload da foto do hero pedia WebP e o navegador usava AVIF, baixando duas vezes. Imagem de compartilhamento própria |
+| `SpecTable.astro`         | Continua tabela no celular. Em cards, as 10 linhas viravam 40 e o código do elemento saía cortado                                               |
+| `SupportPanel.astro`      | Ícone acima do texto no celular, porque os rótulos são longos                                                                                   |
+| `Hero.astro`              | Corpo e espaços menores no celular, para o botão principal caber na primeira tela; provas em pé onde a coluna é estreita                        |
+| `Header`, `Footer`        | Só pontos de quebra e corpo do slogan, para nada estourar entre 640 e 1279 px                                                                   |
+| `diferenciais/pessoa.png` | Produto em corte e elementos filtrantes, no lugar da pessoa recortada: não há foto de equipe no material                                        |
+
+"Atendimento **somente** para indústrias": o briefing pede "exclusivo" no aviso do hero e proíbe a mesma palavra em qualquer texto da página. Valeu a proibição.
+
+### Chat e formulário na Vercel
+
+Os dois shortcodes dependem do plugin de atendimento do WordPress. Na Vercel ele não roda, e o visitante veria o texto do shortcode. Por isso `src/pages/index.astro` escolhe pela variável `VERCEL`, que só existe na build da Vercel:
+
+| Build                       | Coluna do chat                    | Seção de cotação                               |
+| --------------------------- | --------------------------------- | ---------------------------------------------- |
+| Vercel                      | `provisorio/SeletorChat.astro`    | `provisorio/FormCotacao.astro` + `api/lead.js` |
+| Qualquer outra (`wp-build`) | `[atendimento_chat id="default"]` | `[atendimento_form id="default-form"]`         |
+
+Os valores dos shortcodes são os padrões do plugin: o briefing não informou outros.
+
+## Imagens
+
+| Arquivo em `src/assets`                   | Origem                                                                                                    |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `vitrine/produto-1, 2, 3, 5, 6, 7, 8.png` | Pacote do cliente: WS, OIL-X pré e pós, ACS, CDV, HDE-X e HDF                                             |
+| `vitrine/produto-4.png` (OVR)             | Catálogo Parker OIL-X publicado no site da PROFILTRO, recortado. O pacote não trazia foto do OVR          |
+| `vitrine/marca-1.png`                     | Pacote do cliente (logo Parker domnick hunter)                                                            |
+| `LOGO.png`                                | Catálogo em PDF do site da PROFILTRO, em resolução maior que a do pacote                                  |
+| `heroBg.png`                              | **Montagem:** produtos dos catálogos do site da PROFILTRO sobre foto de ambiente do mesmo site, desfocada |
+| `aplicacoes/aplicacao-1, 2, 4.png`        | **Montagem:** idem, com WS, OIL-X e secador, HDE-X e HDF                                                  |
+| `aplicacoes/aplicacao-3.png`              | Foto de linha de envase do site da PROFILTRO, só recortada                                                |
+| `diferenciais/cenario.jpg`                | Foto institucional do site da PROFILTRO, espelhada e em tom azul                                          |
+| `diferenciais/pessoa.png`                 | **Montagem:** OIL-X em corte e elementos, dos catálogos do site                                           |
+| `og.jpg`                                  | Imagem de compartilhamento feita com o banner, a logo e o título                                          |
+
+As montagens são ilustrativas: não mostram uma instalação da PROFILTRO. Troque pelas fotos reais quando o cliente enviar.
+
+## Conflitos com o padrão
+
+| O que o material pedia                                   | O que entrou no lugar                                            |
+| -------------------------------------------------------- | ---------------------------------------------------------------- |
+| CTA "Solicitar avaliação técnica" e "Enviar solicitação" | "Solicite sua cotação", o vocabulário do padrão                  |
+| Formulário com campos definidos na página                | Shortcode no WordPress; na Vercel, o provisório com esses campos |
+| Telefone, e-mail e WhatsApp no bloco do formulário       | Nada: não entram na página                                       |
+| Navegação por âncoras                                    | Sem menu; as âncoras existem só para sitelinks                   |
+| Ficha técnica para baixar                                | Nada: não há bloco de download no padrão                         |
+
+## Pendências
+
+| O que falta                                                                 | Quem resolve      |
+| --------------------------------------------------------------------------- | ----------------- |
+| **Destino dos leads** (plugin no WordPress ou `LEAD_WEBHOOK_URL` na Vercel) | agência           |
+| Valores dos shortcodes de chat e formulário                                 | agência           |
+| Domínio e URL final (`site.url` ainda é o endereço da Vercel)               | cliente           |
+| Medição: `PUBLIC_GTM_ID` na Vercel                                          | agência           |
+| Pergunta sobre preço, família sem resposta na página                        | cliente e agência |
+| Documento de autorização de uso da logo Parker                              | cliente           |
+| Fichas OIL-X vigentes (as usadas são de 2021) e o tamanho mais vendido      | cliente           |
+| Fotos reais de aplicação e de instalação, vetor da logo e CEP               | cliente           |
+
+## Estado da entrega
+
+- [x] Todas as imagens entregues (três cenas e o banner são montagens)
+- [x] `check:lp`, lint, prettier, tipos e as duas builds passam em 22/12/2026
+- [x] Padrão B2 versão `2.8.0`
+- [ ] Destino dos leads configurado
+
+Avisos aceitos no `check:lp`: a nota da tabela tem 108 caracteres (texto exato do briefing) e a logo é horizontal, fora da proporção 240×200 (o cabeçalho acompanha a proporção real).
+
+`npm run ficha` e `npm run verify` usam a biblioteca `LP-STARTER-B2`, que não acompanha este repositório. Sem ela, rode as etapas do CI: `check:lp`, `lint`, `format:check` e `build`.

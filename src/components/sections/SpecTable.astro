@@ -1,0 +1,95 @@
+---
+/**
+ * Tabela técnica — fase "oferta" da biblioteca B2.
+ *
+ * Desvio desta LP (docs/BRIEFING.md): continua tabela no celular, em corpo menor. As 4 colunas são curtas e
+ * cabem em 360 px; em cards, as 10 linhas viravam 40 e o código do elemento saía cortado.
+ */
+import Section from '@components/Section.astro'
+import SectionHeader from '@components/SectionHeader.astro'
+import Button from '@components/Button.astro'
+import Icon from '@components/Icon.astro'
+import type { SectionProps } from '@lib/layout'
+import { cta } from '@data/content'
+import { specs } from '@data/sections/especificacoes'
+
+type Props = SectionProps
+
+const { tone, rhythm } = Astro.props
+---
+
+<Section id="especificacoes" tone={tone} rhythm={rhythm}>
+  <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+    <SectionHeader eyebrow={specs.eyebrow} title={specs.title} text={specs.text} width="2xl" />
+
+    <Button cta="especificacoes-cta" variant="primary" class="w-full shrink-0 lg:w-auto">
+      {cta.primary}
+    </Button>
+  </div>
+
+  <div class="spec-wrap mt-8 overflow-x-auto rounded-2xl sm:mt-10 border border-neutral-gray-200/70 bg-neutral-light shadow-[0_1px_2px_rgba(13,29,48,0.05)]">
+    <table class="spec-table w-full border-collapse text-left sm:table-fixed">
+      <caption class="sr-only">{specs.title}</caption>
+
+      <thead>
+        <tr>
+          {specs.columns.map((column) => (
+            <th
+              scope="col"
+              class="bg-primary-dark px-2.5 py-3 align-bottom font-sans text-[10px] leading-snug font-bold tracking-[0.04em] text-neutral-light/90 uppercase sm:px-5 sm:py-3.5 sm:text-[11px] sm:tracking-[0.16em]"
+            >
+              {column}
+            </th>
+          ))}
+        </tr>
+      </thead>
+
+      <tbody>
+        {specs.rows.map((row) => (
+          <tr class:list={['spec-row', row.highlight && 'spec-row--highlight']}>
+            {row.cells.map((cell, c) => (
+              <td
+                class:list={[
+                  'px-2.5 py-3 font-sans text-[13px] leading-snug whitespace-nowrap sm:px-5 sm:py-3.5 sm:text-[14px]',
+                  c === 0 ? 'font-bold text-ink' : 'text-ink-soft',
+                ]}
+              >
+                {cell}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <p class="flex items-center gap-2 border-t border-neutral-gray-200/60 bg-neutral-gray-100 px-3 py-3 font-sans text-xs text-ink-soft sm:px-5">
+      <Icon name={specs.noteIcon} class="size-3.5 shrink-0 text-accent-orange" />
+      {specs.note}
+    </p>
+  </div>
+</Section>
+
+<style>
+  .spec-row {
+    transition: background-color 200ms ease;
+  }
+
+  .spec-row td {
+    border-top: 1px solid rgb(160 160 160 / 0.35);
+  }
+
+  .spec-row:hover {
+    background-color: rgb(245 247 250 / 0.9);
+  }
+
+  /* Linha destacada: barra laranja à esquerda, sem trocar a cor do texto. */
+  .spec-row--highlight td:first-child {
+    box-shadow: inset 3px 0 0 var(--color-accent-orange);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spec-row {
+      transition: none;
+    }
+  }
+</style>

@@ -91,6 +91,13 @@ export const iconPaths = {
     '<path d="M12 3.3 5.2 6v5.3c0 4.2 2.8 7.9 6.8 9.4 4-1.5 6.8-5.2 6.8-9.4V6L12 3.3Z"/><path d="m9.2 11.9 2 2 3.6-4"/>',
   truck:
     '<rect x="2.8" y="6.8" width="10.6" height="9.4" rx="1"/><path d="M13.4 10.2h3.3l2.8 3v3h-6.1z"/><circle cx="7" cy="18" r="1.7"/><circle cx="16.4" cy="18" r="1.7"/>',
+  gauge:
+    '<path d="M6.2 18.4a8.5 8.5 0 1 1 11.6 0"/><path d="m11 13.6 3.8-4.2"/><circle cx="11" cy="13.6" r="0.9"/>',
+  particles:
+    '<circle cx="12" cy="4.8" r="1.9"/><circle cx="8.6" cy="11.4" r="1.9"/><circle cx="15.4" cy="11.4" r="1.9"/><circle cx="5.2" cy="18.2" r="1.9"/><circle cx="12" cy="18.2" r="1.9"/><circle cx="18.8" cy="18.2" r="1.9"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.4"/><circle cx="12" cy="7.7" r="0.5"/>',
+  headset:
+    '<path d="M4.5 14v-2.2a7.5 7.5 0 0 1 15 0V14"/><rect x="3" y="12.6" width="3.6" height="5.6" rx="1.6"/><rect x="17.4" y="12.6" width="3.6" height="5.6" rx="1.6"/><path d="M19.2 18.2c0 1.7-1.7 2.8-4.4 2.8"/><circle cx="13.4" cy="21" r="1.1"/>',
   barcode: '<path d="M4 5v14M7.2 5v14M9.6 5v14M13 5v14M15.4 5v14M18 5v14M20.5 5v14"/>',
   'trend-up': '<path d="M3.5 16.5 9 11l4 4 7.5-8.5"/><path d="M15 6.5h5.5V12"/>',
   power: '<path d="M12 3.5v8"/><path d="M6.6 6.9a8 8 0 1 0 10.8 0"/>',

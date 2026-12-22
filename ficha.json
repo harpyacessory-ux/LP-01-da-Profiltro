@@ -1,6 +1,6 @@
 {
   "ficha": 1,
-  "gerado": "2026-12-22T15:50:45.824Z",
+  "gerado": "2026-12-22T17:30:34.939Z",
   "origem": "docs/FICHA-LP.md",
   "padrao": "2.8.0",
   "cliente": "PROFILTRO",
@@ -289,26 +289,26 @@
       "conteudo": {
         "eyebrow": "Suporte à especificação",
         "title": "Quais dados enviar para a cotação?",
-        "microcopy": "Atendimento B2B para especificação e reposição",
+        "microcopy": "Atendimento B2B para especificação e reposição.",
         "text": "Envie os parâmetros da aplicação ou o código do elemento atual. A seleção técnica parte desses dados.",
         "items": [
           {
-            "icon": "move",
+            "icon": "arrow-right",
             "label": "Vazão",
             "hint": "em m³/h ou cfm"
           },
           {
-            "icon": "target",
+            "icon": "gauge",
             "label": "Pressão",
             "hint": "de operação, em bar g"
           },
           {
-            "icon": "grid",
+            "icon": "particles",
             "label": "Contaminantes",
             "hint": "óleo, água ou partículas"
           },
           {
-            "icon": "shield",
+            "icon": "layers",
             "label": "Classe requerida",
             "hint": "pela ISO 8573-1"
           },

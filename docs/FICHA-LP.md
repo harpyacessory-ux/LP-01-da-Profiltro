@@ -191,7 +191,7 @@ blocos:
     title: Filtros OIL-X por vazão e conexão
     text: 'Pressão máxima: 16 bar g com dreno flutuante ou 20 bar g com dreno manual. Temperatura: de 2 °C a 65 °C com dreno flutuante, ou até 80 °C com dreno manual.'
     columns: [Modelo, Conexão, Vazão (m³/h), Elemento de reposição (grau AA)]
-    noteIcon: ruler
+    noteIcon: info
     note: Vazões para operação a 7 bar g, com referência a 20 °C. Outros tamanhos, graus e configurações sob consulta.
     rows:
       - id: px010
@@ -231,19 +231,19 @@ blocos:
     papeis: [Engenharia, Compras]
     eyebrow: Suporte à especificação
     title: Quais dados enviar para a cotação?
-    microcopy: Atendimento B2B para especificação e reposição
+    microcopy: Atendimento B2B para especificação e reposição.
     text: Envie os parâmetros da aplicação ou o código do elemento atual. A seleção técnica parte desses dados.
     items:
-      - icon: move
+      - icon: arrow-right
         label: Vazão
         hint: em m³/h ou cfm
-      - icon: target
+      - icon: gauge
         label: Pressão
         hint: de operação, em bar g
-      - icon: grid
+      - icon: particles
         label: Contaminantes
         hint: óleo, água ou partículas
-      - icon: shield
+      - icon: layers
         label: Classe requerida
         hint: pela ISO 8573-1
       - icon: droplet

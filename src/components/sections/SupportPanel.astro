@@ -1,176 +1,67 @@
 ---
 /**
- * Painel de apoio à identificação — fase "apoio" da biblioteca B2.
+ * Painel navy com os dados que o visitante deve enviar, no visual que o responsável pediu por imagem
+ * (docs/BRIEFING.md, "Tabela e dados para a cotação"). Substitui o componente da biblioteca B2.
  *
- * Painel navy dentro de uma seção clara: é uma das duas seções que carregam bloco
- * navy (`carriesNavy`), o respiro escuro da primeira metade da página.
- *
- * Ajuste desta LP: os rótulos são longos ("Contaminantes", "Código do elemento"), então o ícone fica acima do
- * texto até `md` e a faixa só vira uma linha de 6 a partir de `xl`.
+ * Fica ao lado da tabela no desktop e abaixo dela no celular; a posição e o respiro vêm de
+ * `SpecSupportStage.astro`, não de `tone` e `rhythm`. É o bloco navy da primeira metade da página (`carriesNavy`).
  */
-import Section from '@components/Section.astro'
 import Icon from '@components/Icon.astro'
 import Button from '@components/Button.astro'
 import Eyebrow from '@components/Eyebrow.astro'
-import type { SectionProps } from '@lib/layout'
 import { cta } from '@data/content'
 import { supportPanel } from '@data/sections/identificar'
-
-type Props = SectionProps
-
-const { tone, rhythm } = Astro.props
 ---
 
-<Section id="identificar" tone={tone} rhythm={rhythm}>
-  <div class="navy-premium tech-corners relative overflow-hidden rounded-2xl border border-white/12 p-6 shadow-[0_14px_32px_-26px_rgba(0,24,48,0.5)] sm:p-8 lg:px-10 lg:py-9">
-    <span aria-hidden="true" class="blueprint-grid pointer-events-none absolute inset-0"></span>
-    <span
-      aria-hidden="true"
-      class="pointer-events-none absolute -top-24 -right-20 size-72 rounded-full bg-accent-orange/15 blur-3xl"
-    ></span>
+<section
+  id="identificar"
+  class="support-panel relative flex flex-col rounded-2xl px-6 py-7 text-neutral-light shadow-[0_26px_48px_-30px_rgba(1,32,77,0.8)] sm:px-8 lg:px-6 xl:rounded-[20px] xl:px-[clamp(1.5rem,2.1vw,2.05rem)]"
+>
+  <Eyebrow tone="light" accent="blue">
+    {supportPanel.eyebrow}
+  </Eyebrow>
+  <h2 class="mt-3 font-display text-[1.6rem] leading-[1.15] font-extrabold tracking-[-0.02em] sm:text-3xl lg:text-[1.6rem] xl:text-[clamp(1.75rem,2.2vw,2.15rem)]">
+    {supportPanel.title}
+  </h2>
+  <p class="mt-2.5 font-sans text-[15px] leading-normal text-pretty text-neutral-light/90 lg:text-sm xl:text-[clamp(13.6px,1.04vw,15.2px)]">
+    {supportPanel.text}
+  </p>
 
-    <div class="relative">
-      <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
-        <div class="max-w-2xl">
-          <Eyebrow tone="light">{supportPanel.eyebrow}</Eyebrow>
-          <h2 class="mt-3 font-display text-3xl leading-tight font-extrabold text-neutral-light sm:text-4xl">
-            {supportPanel.title}
-          </h2>
-          <p class="mt-3 font-sans text-[15px] leading-relaxed text-neutral-light/70">
-            {supportPanel.text}
-          </p>
-        </div>
-
-        <div class="flex flex-col items-stretch gap-2.5 lg:shrink-0 lg:items-end">
-          <Button
-            cta="identificar-cta"
-            interesse="Reposição de elemento filtrante"
-            variant="primary"
-            class="w-full shadow-[0_14px_30px_-12px_rgba(255,107,0,0.85)] max-sm:px-3 lg:w-auto"
-          >
-            {cta.secondary}
-          </Button>
-          <span class="flex items-center justify-center gap-2 font-sans text-xs text-neutral-light/60 lg:justify-end">
-            <Icon name="shield" class="size-3.5 shrink-0 text-accent-orange" />
-            {supportPanel.microcopy}
+  <ul class="mt-5 grid flex-1 gap-2 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-1 lg:gap-y-1.5">
+    {supportPanel.items.map((item) => (
+      <li class="flex items-stretch gap-3.5">
+        <span class="flex min-h-10.5 w-12 shrink-0 items-center justify-center rounded-[10px] bg-[#264e7d] xl:w-[3.25rem]">
+          <Icon name={item.icon} class="size-7 xl:size-[1.9rem]" />
+        </span>
+        <span class="flex min-w-0 flex-1 items-center border-b border-[#3e5f90] py-1 font-sans text-sm leading-snug text-pretty lg:text-[13.5px] xl:text-[clamp(13px,1.02vw,15px)]">
+          <span>
+            <strong class="font-bold">{item.label}</strong> — {item.hint}
           </span>
-        </div>
-      </div>
+        </span>
+      </li>
+    ))}
+  </ul>
 
-      <ul class="support-strip mt-7 grid grid-cols-2 overflow-hidden rounded-xl border border-white/12 sm:grid-cols-3 xl:grid-cols-6">
-        {supportPanel.items.map((item) => (
-          <li class="support-item flex flex-col items-start gap-2.5 px-4 py-4 sm:px-5 md:flex-row md:items-center md:gap-3 md:py-3.5 xl:gap-2.5 xl:px-3.5">
-            <span class="support-badge glass-badge relative flex size-11 shrink-0 items-center justify-center rounded-full text-neutral-light">
-              <Icon name={item.icon} class="size-[18px]" />
-            </span>
-            <span class="flex min-w-0 flex-col gap-0.5">
-              <span class="font-sans text-[13px] leading-tight font-bold text-neutral-light">
-                {item.label}
-              </span>
-              <span class="font-sans text-[11px] leading-snug text-neutral-light/55">
-                {item.hint}
-              </span>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </div>
-</Section>
+  <Button
+    cta="identificar-cta"
+    interesse="Reposição de elemento filtrante"
+    variant="white"
+    class="mt-5 w-full max-sm:px-3 max-[350px]:gap-1.5 max-[350px]:px-2 max-[350px]:text-[13px] lg:px-3 xl:gap-3.5 xl:py-3.5 xl:text-[clamp(1.1rem,1.3vw,1.3rem)]"
+  >
+    {cta.secondary}
+  </Button>
+
+  <p class="mt-5 flex items-center gap-3 font-sans text-[13px] leading-snug text-neutral-light/90 lg:text-[12.5px] xl:text-[clamp(12.5px,0.97vw,14.5px)]">
+    <Icon name="headset" class="size-7 shrink-0" />
+    <span aria-hidden="true" class="h-6 w-px shrink-0 bg-[#5f7fae]"></span>
+    {supportPanel.microcopy}
+  </p>
+</section>
 
 <style>
-  .support-strip {
-    background-color: rgb(255 255 255 / 0.04);
-  }
-
-  .support-item {
-    border-right: 1px solid rgb(255 255 255 / 0.1);
-    border-bottom: 1px solid rgb(255 255 255 / 0.1);
-    transition: background-color 260ms ease;
-  }
-
-  .support-item:hover {
-    background-color: rgb(255 255 255 / 0.05);
-  }
-
-  /* Remove a divisória da última coluna / última linha em cada breakpoint */
-  .support-item:nth-child(2n) {
-    border-right: 0;
-  }
-
-  .support-item:nth-last-child(-n + 2) {
-    border-bottom: 0;
-  }
-
-  @media (width >= 40rem) {
-    .support-item:nth-child(2n) {
-      border-right: 1px solid rgb(255 255 255 / 0.1);
-    }
-
-    .support-item:nth-child(3n) {
-      border-right: 0;
-    }
-
-    .support-item:nth-last-child(-n + 3) {
-      border-bottom: 0;
-    }
-  }
-
-  @media (width >= 80rem) {
-    .support-item {
-      border-bottom: 0;
-    }
-
-    .support-item:nth-child(3n) {
-      border-right: 1px solid rgb(255 255 255 / 0.1);
-    }
-
-    .support-item:last-child {
-      border-right: 0;
-    }
-  }
-
-  .support-badge {
-    transition:
-      transform 260ms ease,
-      border-color 260ms ease,
-      box-shadow 260ms ease;
-  }
-
-  /* Anel laranja que surge no hover */
-  .support-badge::after {
-    content: '';
-    position: absolute;
-    inset: -4px;
-    border-radius: 9999px;
-    border: 1px solid rgb(255 107 0 / 0.55);
-    opacity: 0;
-    transform: scale(0.88);
-    transition:
-      opacity 260ms ease,
-      transform 260ms ease;
-    pointer-events: none;
-  }
-
-  .support-item:hover .support-badge {
-    transform: translateY(-2px);
-    border-color: rgb(255 107 0 / 0.6);
-  }
-
-  .support-item:hover .support-badge::after {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .support-item,
-    .support-badge,
-    .support-badge::after {
-      transition: none;
-    }
-
-    .support-item:hover .support-badge {
-      transform: none;
-    }
+  .support-panel {
+    background:
+      radial-gradient(110% 55% at 100% 0%, #04429a 0%, transparent 72%),
+      linear-gradient(180deg, #02316c 0%, #01234f 46%, #01204c 100%);
   }
 </style>

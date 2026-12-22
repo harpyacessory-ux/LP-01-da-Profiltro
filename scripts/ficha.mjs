@@ -146,7 +146,7 @@ const iconNames = (() => {
   const f = join(ROOT, 'src', 'data', 'icons.ts')
   if (!existsSync(f)) return null
   const src = readFileSync(f, 'utf8')
-  const nomes = [...src.matchAll(/^ {2}([a-zA-Z][\w-]*):/gm)].map((m) => m[1])
+  const nomes = [...src.matchAll(/^ {2}'?([a-zA-Z][\w-]*)'?:/gm)].map((m) => m[1])
   return nomes.length ? new Set(nomes) : null
 })()
 

@@ -80,6 +80,21 @@ A imagem termina no card azul e não mostra os três drenos. Eles seguem na linh
 
 O título usa `accent="blue"` em `SectionHeader` e `Eyebrow`. As seções que ainda não foram redesenhadas continuam no laranja do padrão.
 
+## Tabela e dados para a cotação
+
+Também em 22/12/2026, outra imagem juntou a tabela técnica e o painel de dados em um bloco só. Vale a mesma regra: a imagem prevalece.
+
+| Agora                                                                                  | Antes                                  |
+| -------------------------------------------------------------------------------------- | -------------------------------------- |
+| Tabela à esquerda e painel à direita, com a mesma altura; empilhados abaixo de 1024 px | Duas seções, uma abaixo da outra       |
+| Etiqueta, parte do título e botão em azul (`accent="tag"` e `highlight`)               | Detalhes e botão em laranja            |
+| Dados do painel em lista, com ícones novos                                             | Seis colunas, com ícone acima do texto |
+| Botão branco no painel                                                                 | Botão laranja                          |
+
+`SpecSupportStage.astro` faz o fundo e as duas colunas. As seções continuam separadas dentro dele, para `#especificacoes` e `#identificar` seguirem valendo como sitelinks.
+
+A faixa branca vazia que a imagem mostra antes da observação da tabela não entrou: as linhas ocupam toda a altura.
+
 ## Desvios do padrão
 
 Pedidos pelo briefing:
@@ -97,7 +112,7 @@ Correções e ajustes de layout:
 | `WhyBrand.astro`          | **Defeito da biblioteca:** faltava `data-why` na raiz, e as setas do celular não respondiam. Também: véu próprio no celular e foto sem emenda   |
 | `Layout.astro`            | **Defeito do template:** o preload da foto do hero pedia WebP e o navegador usava AVIF, baixando duas vezes. Imagem de compartilhamento própria |
 | `SpecTable.astro`         | Continua tabela no celular. Em cards, as 10 linhas viravam 40 e o código do elemento saía cortado                                               |
-| `SupportPanel.astro`      | Ícone acima do texto no celular, porque os rótulos são longos                                                                                   |
+| `scripts/ficha.mjs`       | **Defeito do template:** recusava ícones com hífen no nome, como `arrow-right`                                                                  |
 | `Footer`                  | Só pontos de quebra, para nada estourar entre 640 e 1279 px                                                                                     |
 | `diferenciais/pessoa.png` | Produto em corte e elementos filtrantes, no lugar da pessoa recortada: não há foto de equipe no material                                        |
 

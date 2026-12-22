@@ -4,7 +4,7 @@
  * - Desvio desta LP (docs/BRIEFING.md): o CTA é link para #cotacao, e não <button class="btn-slave-whats">,
  *   porque o briefing decidiu que nenhum botão leva ao WhatsApp. Funciona também sem JavaScript.
  * - `cta` é obrigatório e vira `data-cta` para rastreamento (convenção: `{secao}-{elemento}`).
- * - Cantos retos, ícone arrow-right à direita por padrão.
+ * - Cantos retos, ícone arrow-right à direita por padrão. `blue` e `white` são das seções redesenhadas por imagem.
  */
 import Icon from './Icon.astro'
 import type { IconName } from '../data/icons'
@@ -12,7 +12,7 @@ import type { IconName } from '../data/icons'
 interface Props {
   /** Identificador de rastreamento, ex.: "hero-primary", "linhas-esferas". */
   cta: string
-  variant?: 'primary' | 'outline-light' | 'outline-dark'
+  variant?: 'primary' | 'outline-light' | 'outline-dark' | 'blue' | 'white'
   /** Produto que o clique deixa selecionado no formulário de cotação. */
   interesse?: string
   icon?: boolean
@@ -32,12 +32,16 @@ const {
 } = Astro.props
 
 const base =
-  'inline-flex items-center justify-center gap-2.5 px-6 py-3.5 font-sans text-[15px] font-semibold transition-colors duration-200'
+  'inline-flex items-center justify-center gap-2.5 px-6 py-3.5 font-sans text-[15px] transition-colors duration-200'
 
 const variants = {
-  primary: 'bg-accent-orange text-neutral-light hover:bg-accent-orange-dark',
-  'outline-light': 'border border-neutral-light/35 text-neutral-light hover:bg-neutral-light/10',
-  'outline-dark': 'border border-ink/25 text-ink hover:bg-ink/5',
+  primary: 'bg-accent-orange font-semibold text-neutral-light hover:bg-accent-orange-dark',
+  'outline-light':
+    'border border-neutral-light/35 font-semibold text-neutral-light hover:bg-neutral-light/10',
+  'outline-dark': 'border border-ink/25 font-semibold text-ink hover:bg-ink/5',
+  blue: 'rounded-lg bg-brand-blue font-bold text-neutral-light shadow-[0_16px_30px_-18px_rgba(1,72,202,0.95)] hover:bg-brand-blue-dark [&_svg]:size-6 [&_svg]:stroke-2 xl:[&_svg]:size-7',
+  white:
+    'rounded-lg bg-neutral-light font-bold text-brand-blue hover:bg-[#dfeafb] [&_svg]:size-6 [&_svg]:stroke-2 xl:[&_svg]:size-7',
 }
 ---
 

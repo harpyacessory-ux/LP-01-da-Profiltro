@@ -1,11 +1,12 @@
 ---
 /**
- * Gerado por `npm run compose` e depois ajustado nesta LP em dois pontos (docs/BRIEFING.md):
+ * Gerado por `npm run compose` e depois ajustado nesta LP em três pontos (docs/BRIEFING.md):
  *
  *   1. a vitrine vem antes da tabela técnica, para os dois grupos de anúncio (filtração e drenos)
  *      encontrarem o próprio produto primeiro;
  *   2. na Vercel, onde o plugin do WordPress não roda, o slot do chat fica vazio e o do formulário recebe o
- *      componente provisório. Em qualquer outra build saem os shortcodes de `site.ts`.
+ *      componente provisório. Em qualquer outra build saem os shortcodes de `site.ts`;
+ *   3. a tabela e o painel de dados ficam lado a lado, dentro de `SpecSupportStage`.
  *
  * `npm run compose` sobrescreve este arquivo e `lp.manifest.json`: guarde os dois antes de recompor.
  */
@@ -14,6 +15,7 @@ import Header from '../components/Header.astro'
 import Hero from '../components/Hero.astro'
 import QuoteForm from '../components/QuoteForm.astro'
 import Footer from '../components/Footer.astro'
+import SpecSupportStage from '../components/SpecSupportStage.astro'
 import ProductShowcase from '../components/sections/ProductShowcase.astro'
 import SpecTable from '../components/sections/SpecTable.astro'
 import SupportPanel from '../components/sections/SupportPanel.astro'
@@ -35,8 +37,10 @@ const semPlugin = Boolean(import.meta.env.VERCEL)
       <Fragment slot="shortcode">{semPlugin ? '' : shortcodes.chat}</Fragment>
     </Hero>
     <ProductShowcase tone="light" rhythm="open" />
-    <SpecTable tone="light" rhythm="open" />
-    <SupportPanel tone="light" rhythm="panel-lead" />
+    <SpecSupportStage>
+      <SpecTable tone="light" rhythm="open" />
+      <SupportPanel tone="light" rhythm="panel-lead" />
+    </SpecSupportStage>
     <ApplicationsGallery tone="gray" rhythm="centered-lead" />
     <FaqAccordion tone="gray" rhythm="flow" />
     <WhyBrand tone="gray" rhythm="overlap" />

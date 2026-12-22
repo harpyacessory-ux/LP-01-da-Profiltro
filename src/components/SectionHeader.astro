@@ -22,8 +22,10 @@ interface Props {
   tone?: 'dark' | 'light'
   /** Traço laranja entre H2 e parágrafo. */
   rule?: boolean
-  /** `blue` = seções redesenhadas por imagem: título maior, na escala do topo claro (docs/BRIEFING.md). */
-  accent?: 'orange' | 'blue'
+  /** Trecho do título em azul. */
+  highlight?: string
+  /** `blue` e `tag` = seções redesenhadas por imagem: título maior, na escala do topo claro (docs/BRIEFING.md). */
+  accent?: 'orange' | 'blue' | 'tag'
   class?: string
 }
 
@@ -35,22 +37,40 @@ const {
   width = '2xl',
   tone = 'dark',
   rule = false,
+  highlight,
   accent = 'orange',
   class: className = '',
 } = Astro.props
 
 const widths = { xl: 'max-w-xl', '2xl': 'max-w-2xl', '4xl': 'max-w-4xl' }
 const alignClass = align === 'center' ? 'mx-auto text-center' : ''
-const blue = accent === 'blue'
-const wrapClass = blue ? 'max-w-[46rem]' : widths[width]
+const blue = accent !== 'orange'
+/** Escala das seções redesenhadas: com `4xl` o título cabe em 1 linha e cresce um pouco mais. */
+const scale =
+  width === '4xl'
+    ? {
+        wrap: 'max-w-[62rem]',
+        title: 'xl:text-[clamp(2.6rem,3.4vw,3.4rem)]',
+        text: 'max-w-[44em] xl:text-[clamp(1.05rem,1.28vw,1.25rem)]',
+      }
+    : {
+        wrap: 'max-w-[46rem]',
+        title: 'xl:text-[clamp(2.6rem,3.05vw,3.1rem)]',
+        text: 'max-w-[37.5em] xl:text-[clamp(1rem,1.13vw,1.15rem)]',
+      }
+const wrapClass = blue ? scale.wrap : widths[width]
 const titleClass = blue
-  ? 'text-brand-ink leading-[1.12] tracking-[-0.025em] lg:text-[2.6rem] xl:text-[clamp(2.6rem,3.05vw,3.1rem)]'
+  ? `text-brand-ink leading-[1.12] tracking-[-0.025em] lg:text-[2.6rem] ${scale.title}`
   : `leading-tight ${tone === 'light' ? 'text-neutral-light' : 'text-ink'}`
 const textClass = blue
-  ? 'max-w-[37.5em] text-ink/85 sm:text-base xl:text-[clamp(1rem,1.13vw,1.15rem)]'
+  ? `text-ink/85 sm:text-base ${scale.text}`
   : tone === 'light'
     ? 'text-neutral-light/75'
     : 'text-ink-soft'
+
+const [before, after] = highlight ? title.split(highlight) : [title]
+if (highlight && after === undefined)
+  throw new Error(`SectionHeader: "${highlight}" não faz parte do título "${title}".`)
 ---
 
 <div class:list={[wrapClass, alignClass, className]}>
@@ -58,8 +78,16 @@ const textClass = blue
     {eyebrow}
   </Eyebrow>
 
-  <h2 class:list={['mt-3 font-display text-3xl font-extrabold sm:text-4xl', titleClass]}>
-    {title}
+  <h2
+    class:list={[
+      'font-display text-3xl font-extrabold sm:text-4xl',
+      accent === 'tag' ? 'mt-4' : 'mt-3',
+      titleClass,
+    ]}
+  >
+    {before}
+    {highlight && <span class="text-brand-royal">{highlight}</span>}
+    {after}
   </h2>
 
   {rule && (

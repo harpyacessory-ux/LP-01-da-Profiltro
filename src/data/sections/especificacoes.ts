@@ -22,6 +22,8 @@ export interface SpecRow {
 export const specs = {
   eyebrow: 'Consulte modelos Parker',
   title: 'Filtros OIL-X por vazão e conexão',
+  /** Trecho do título em azul. */
+  titleHighlight: 'por vazão e conexão',
   text: 'Pressão máxima: 16\u00a0bar\u00a0g com dreno flutuante ou 20\u00a0bar\u00a0g com dreno manual. Temperatura: de 2\u00a0°C a 65\u00a0°C com dreno flutuante, ou até 80\u00a0°C com dreno manual.',
   columns: ['Modelo', 'Conexão', 'Vazão (m³/h)', 'Elemento de reposição (grau\u00a0AA)'],
   rows: [
@@ -39,10 +41,11 @@ export const specs = {
   /** Rodapé da tabela: onde vai o que não cabe em célula. */
   note: 'Vazões para operação a 7\u00a0bar\u00a0g, com referência a 20\u00a0°C. Outros tamanhos, graus e configurações sob consulta.',
   /** Ícone do rodapé. */
-  noteIcon: 'ruler' satisfies IconName,
+  noteIcon: 'info' satisfies IconName,
 } as const satisfies {
   eyebrow: string
   title: string
+  titleHighlight: string
   text: string
   columns: readonly string[]
   rows: readonly SpecRow[]

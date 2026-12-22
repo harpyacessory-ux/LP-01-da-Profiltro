@@ -174,7 +174,7 @@
       "data": "aplicacoes.ts",
       "dataExport": "applications",
       "carriesNavy": false,
-      "tone": "gray",
+      "tone": "light",
       "rhythm": "centered-lead",
       "tones": [
         "light",
@@ -208,9 +208,9 @@
         {
           "dir": "aplicacoes",
           "files": "4 fotos",
-          "spec": "JPG/PNG 1200×900 (4:3), equipamento em operação",
+          "spec": "JPG/PNG 1200×660 (20:11), equipamento em operação",
           "width": 1200,
-          "height": 900,
+          "height": 660,
           "alpha": false
         }
       ]

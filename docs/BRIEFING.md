@@ -95,6 +95,25 @@ Também em 22/12/2026, outra imagem juntou a tabela técnica e o painel de dados
 
 A faixa branca vazia que a imagem mostra antes da observação da tabela não entrou: as linhas ocupam toda a altura.
 
+## Aplicações e perguntas
+
+A imagem seguinte, do mesmo dia, traz as duas seções no fundo branco. Vale a mesma regra: a imagem prevalece.
+
+| Agora                                                                                           | Antes                                             |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| Dois cards por linha, com a foto à esquerda e o número em azul; no celular, a foto fica em cima | Quatro cards por linha, com o número sobre a foto |
+| Fotos em 1200×660 (20:11)                                                                       | Fotos em 1200×900 (4:3)                           |
+| Perguntas em um painel azul-claro, com divisória entre o título e a lista                       | Sobre o fundo cinza, sem painel                   |
+| Etiqueta com pontos, parte do título e botão em azul (`accent="dots"` e botão `electric`)       | Detalhes e botão em laranja                       |
+
+Três pontos não copiam a imagem, de propósito:
+
+- "saïda" continua "saída";
+- os produtos são as fotos reais, com a marca Parker, que a imagem apagou;
+- o risco claro sobre o botão das perguntas não entrou.
+
+O fundo das perguntas encosta no bloco navy dos diferenciais, que por isso ficou sem respiro em cima (`pt-0!`).
+
 ## Desvios do padrão
 
 Pedidos pelo briefing:
@@ -129,18 +148,18 @@ Os valores dos shortcodes são os padrões do plugin: o briefing não informou o
 
 ## Imagens
 
-| Arquivo em `src/assets`                   | Origem                                                                                                               |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `vitrine/produto-1, 2, 3, 5, 6, 7, 8.png` | Pacote do cliente, recortadas rente: WS, OIL-X pré e pós, ACS, CDV, HDE-X e HDF                                      |
-| `vitrine/produto-4.png` (OVR)             | Catálogo Parker OIL-X publicado no site da PROFILTRO, recortado. O pacote não trazia foto do OVR                     |
-| `LOGO.png`                                | Catálogo em PDF do site da PROFILTRO, em resolução maior que a do pacote, recortado rente                            |
-| `heroBg.jpg`                              | **Ilustrativa:** ambiente da imagem de referência do topo, sem os produtos e os textos                               |
-| `heroProdutos.png`                        | **Montagem:** OIL-X, CDV e HDF dos catálogos do site da PROFILTRO, com sombra                                        |
-| `aplicacoes/aplicacao-1, 2, 4.png`        | **Montagem:** WS, OIL-X e secador, HDE-X e HDF dos catálogos do site sobre foto de ambiente do mesmo site, desfocada |
-| `aplicacoes/aplicacao-3.png`              | Foto de linha de envase do site da PROFILTRO, só recortada                                                           |
-| `diferenciais/cenario.jpg`                | Foto institucional do site da PROFILTRO, espelhada e em tom azul                                                     |
-| `diferenciais/pessoa.png`                 | **Montagem:** OIL-X em corte e elementos, dos catálogos do site                                                      |
-| `og.jpg`                                  | Imagem de compartilhamento, com a mesma arte e o mesmo título do topo                                                |
+| Arquivo em `src/assets`                   | Origem                                                                                                                                            |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `vitrine/produto-1, 2, 3, 5, 6, 7, 8.png` | Pacote do cliente, recortadas rente: WS, OIL-X pré e pós, ACS, CDV, HDE-X e HDF                                                                   |
+| `vitrine/produto-4.png` (OVR)             | Catálogo Parker OIL-X publicado no site da PROFILTRO, recortado. O pacote não trazia foto do OVR                                                  |
+| `LOGO.png`                                | Catálogo em PDF do site da PROFILTRO, em resolução maior que a do pacote, recortado rente                                                         |
+| `heroBg.jpg`                              | **Ilustrativa:** ambiente da imagem de referência do topo, sem os produtos e os textos                                                            |
+| `heroProdutos.png`                        | **Montagem:** OIL-X, CDV e HDF dos catálogos do site da PROFILTRO, com sombra                                                                     |
+| `aplicacoes/aplicacao-1, 2, 4.png`        | **Montagem:** WS, OIL-X e secador, HDE-X e HDF dos catálogos do site da PROFILTRO, com sombra, sobre o ambiente desfocado da imagem de referência |
+| `aplicacoes/aplicacao-3.png`              | Foto de linha de envase do site da PROFILTRO, só recortada                                                                                        |
+| `diferenciais/cenario.jpg`                | Foto institucional do site da PROFILTRO, espelhada e em tom azul                                                                                  |
+| `diferenciais/pessoa.png`                 | **Montagem:** OIL-X em corte e elementos, dos catálogos do site                                                                                   |
+| `og.jpg`                                  | Imagem de compartilhamento, com a mesma arte e o mesmo título do topo                                                                             |
 
 As montagens são ilustrativas: não mostram uma instalação da PROFILTRO. Troque pelas fotos reais quando o cliente enviar.
 

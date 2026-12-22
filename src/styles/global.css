@@ -23,11 +23,12 @@
   --color-brand-navy: #022659;
   --color-brand-line: #dbe5f3;
 
-  /* Azuis da vitrine e da tabela, medidos nas imagens de referência delas. */
+  /* Azuis da vitrine, da tabela e das aplicações, medidos nas imagens de referência delas. */
   --color-brand-ink: #061836;
   --color-brand-azure: #0a6bc7;
   --color-brand-marine: #003876;
   --color-brand-royal: #063cae;
+  --color-brand-electric: #0445e2;
 
   --container-page: 1320px;
   /* O topo claro é mais largo que as seções, como na imagem de referência. */

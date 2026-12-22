@@ -24,8 +24,15 @@ type Props = SectionProps
 const { tone, rhythm } = Astro.props
 ---
 
-<Section id="diferenciais" tone={tone} rhythm={rhythm} container={false} class="relative" data-why>
-  {/* Bloco navy em largura total */}
+<Section
+  id="diferenciais"
+  tone={tone}
+  rhythm={rhythm}
+  container={false}
+  class="relative pt-0!"
+  data-why
+>
+  {/* Bloco navy em largura total. Sem respiro em cima: o fundo da seção de perguntas encosta nele. */}
   <div class="why-hero navy-premium relative overflow-hidden">
     <span aria-hidden="true" class="why-grid pointer-events-none absolute inset-0"></span>
 

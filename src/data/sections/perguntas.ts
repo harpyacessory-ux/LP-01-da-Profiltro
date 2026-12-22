@@ -16,6 +16,8 @@ export interface Question {
 export const faq = {
   eyebrow: 'Perguntas frequentes',
   title: 'Dúvidas antes de pedir a cotação',
+  /** Trecho do título em azul. */
+  titleHighlight: 'pedir a cotação',
   text: 'O que considerar para especificar, comprar e acompanhar um filtro de ar comprimido.',
   items: [
     {
@@ -45,6 +47,7 @@ export const faq = {
 } as const satisfies {
   eyebrow: string
   title: string
+  titleHighlight: string
   text: string
   items: readonly Question[]
 }

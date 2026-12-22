@@ -20,12 +20,12 @@ interface Props {
   width?: 'xl' | '2xl' | '4xl'
   /** `light` = texto sobre navy. */
   tone?: 'dark' | 'light'
-  /** Traço laranja entre H2 e parágrafo. */
+  /** Traço entre H2 e parágrafo. */
   rule?: boolean
   /** Trecho do título em azul. */
   highlight?: string
-  /** `blue` e `tag` = seções redesenhadas por imagem: título maior, na escala do topo claro (docs/BRIEFING.md). */
-  accent?: 'orange' | 'blue' | 'tag'
+  /** `blue`, `tag` e `dots` = seções redesenhadas por imagem, com título maior (docs/BRIEFING.md). */
+  accent?: 'orange' | 'blue' | 'tag' | 'dots'
   class?: string
 }
 
@@ -42,63 +42,96 @@ const {
   class: className = '',
 } = Astro.props
 
-const widths = { xl: 'max-w-xl', '2xl': 'max-w-2xl', '4xl': 'max-w-4xl' }
-const alignClass = align === 'center' ? 'mx-auto text-center' : ''
-const blue = accent !== 'orange'
-/** Escala das seções redesenhadas: com `4xl` o título cabe em 1 linha e cresce um pouco mais. */
-const scale =
-  width === '4xl'
-    ? {
-        wrap: 'max-w-[62rem]',
-        title: 'xl:text-[clamp(2.6rem,3.4vw,3.4rem)]',
-        text: 'max-w-[44em] xl:text-[clamp(1.05rem,1.28vw,1.25rem)]',
-      }
+/** Escala do padrão B2. */
+const standard = {
+  wrap: { xl: 'max-w-xl', '2xl': 'max-w-2xl', '4xl': 'max-w-4xl' }[width],
+  eyebrow: '',
+  title: `sm:text-4xl leading-tight ${tone === 'light' ? 'text-neutral-light' : 'text-ink'}`,
+  text: tone === 'light' ? 'text-neutral-light/75' : 'text-ink-soft',
+}
+
+/** Escala das seções redesenhadas: quanto mais largo o cabeçalho, maior o título. */
+const redesigned = {
+  xl: {
+    wrap: 'max-w-[30rem]',
+    eyebrow: 'text-[12px] sm:text-[13px] xl:text-[clamp(13px,0.96vw,15px)]',
+    title: 'sm:text-[2.1rem] xl:text-[clamp(2.2rem,2.7vw,2.6rem)]',
+    text: 'max-w-[24em] xl:text-[clamp(1rem,1.13vw,1.12rem)]',
+  },
+  '2xl': {
+    wrap: 'max-w-[46rem]',
+    eyebrow: '',
+    title: 'sm:text-4xl lg:text-[2.6rem] xl:text-[clamp(2.6rem,3.05vw,3.1rem)]',
+    text: 'max-w-[37.5em] xl:text-[clamp(1rem,1.13vw,1.15rem)]',
+  },
+  '4xl': {
+    wrap: 'max-w-[62rem]',
+    eyebrow:
+      accent === 'dots' ? 'text-[12px] sm:text-[15px] xl:text-[clamp(15px,1.16vw,18px)]' : '',
+    title: 'sm:text-4xl lg:text-[2.6rem] xl:text-[clamp(2.6rem,3.4vw,3.4rem)]',
+    text:
+      align === 'center'
+        ? 'mx-auto max-w-[52em] text-balance xl:text-[clamp(1rem,1.1vw,1.1rem)]'
+        : 'max-w-[44em] xl:text-[clamp(1.05rem,1.28vw,1.25rem)]',
+  },
+}[width]
+
+const look =
+  accent === 'orange'
+    ? standard
     : {
-        wrap: 'max-w-[46rem]',
-        title: 'xl:text-[clamp(2.6rem,3.05vw,3.1rem)]',
-        text: 'max-w-[37.5em] xl:text-[clamp(1rem,1.13vw,1.15rem)]',
+        ...redesigned,
+        title: `${rule ? 'leading-[1.06]' : 'leading-[1.12]'} tracking-[-0.025em] text-brand-ink ${redesigned.title}`,
+        text: `text-ink/85 sm:text-base ${redesigned.text}`,
       }
-const wrapClass = blue ? scale.wrap : widths[width]
-const titleClass = blue
-  ? `text-brand-ink leading-[1.12] tracking-[-0.025em] lg:text-[2.6rem] ${scale.title}`
-  : `leading-tight ${tone === 'light' ? 'text-neutral-light' : 'text-ink'}`
-const textClass = blue
-  ? `text-ink/85 sm:text-base ${scale.text}`
-  : tone === 'light'
-    ? 'text-neutral-light/75'
-    : 'text-ink-soft'
 
 const [before, after] = highlight ? title.split(highlight) : [title]
 if (highlight && after === undefined)
   throw new Error(`SectionHeader: "${highlight}" não faz parte do título "${title}".`)
 ---
 
-<div class:list={[wrapClass, alignClass, className]}>
-  <Eyebrow tone={tone === 'light' ? 'light' : 'dark'} accent={accent}>
+<div class:list={[look.wrap, align === 'center' && 'mx-auto text-center', className]}>
+  <Eyebrow tone={tone === 'light' ? 'light' : 'dark'} accent={accent} class={look.eyebrow}>
     {eyebrow}
   </Eyebrow>
 
   <h2
     class:list={[
-      'font-display text-3xl font-extrabold sm:text-4xl',
-      accent === 'tag' ? 'mt-4' : 'mt-3',
-      titleClass,
+      'font-display text-3xl font-extrabold',
+      accent === 'tag' ? 'mt-4' : accent === 'dots' && rule ? 'mt-2' : 'mt-3',
+      accent === 'dots' && 'text-balance',
+      look.title,
     ]}
   >
     {before}
-    {highlight && <span class="text-brand-royal">{highlight}</span>}
+    {highlight && (
+      <span class={accent === 'dots' ? 'text-brand-electric' : 'text-brand-royal'}>
+        {highlight}
+      </span>
+    )}
     {after}
   </h2>
 
   {rule && (
     <span
       aria-hidden="true"
-      class:list={['mt-5 block h-[3px] w-16 bg-accent-orange', align === 'center' && 'mx-auto']}
+      class:list={[
+        'block h-[3px] w-16',
+        accent === 'orange' ? 'mt-5 bg-accent-orange' : 'mt-4 bg-brand-electric',
+        align === 'center' && 'mx-auto',
+      ]}
     />
   )}
 
   {text && (
-    <p class:list={['font-sans text-[15px] leading-relaxed', rule ? 'mt-5' : 'mt-3', textClass]}>
+    <p
+      class:list={[
+        'font-sans text-[15px]',
+        accent !== 'orange' && rule ? 'mt-4 leading-normal' : 'leading-relaxed',
+        accent === 'orange' && rule ? 'mt-5' : !rule && 'mt-3',
+        look.text,
+      ]}
+    >
       {text}
     </p>
   )}

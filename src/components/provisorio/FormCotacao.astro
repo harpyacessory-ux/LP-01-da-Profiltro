@@ -5,7 +5,9 @@
  *
  * Campos do Módulo 6 do briefing. Envia para `/api/lead`, que repassa ao endereço de LEAD_WEBHOOK_URL;
  * sem essa variável a função recusa e a página avisa o visitante, sem fingir que enviou.
+ * O cartão branco em volta é do `QuoteForm`.
  */
+import Icon from '@components/Icon.astro'
 import { cta } from '@data/content'
 import { showcase } from '@data/sections/vitrine'
 
@@ -23,19 +25,15 @@ const campos = [
   { id: 'cidade', rotulo: 'Cidade/UF', tipo: 'text', auto: 'address-level2' },
 ] as const
 
-const rotuloClasse = 'font-sans text-[13px] font-semibold text-ink'
+const rotuloClasse =
+  'font-sans text-sm font-bold text-brand-ink xl:text-[clamp(15px,1.08vw,16.3px)]'
 const campoClasse =
-  'mt-1.5 block w-full rounded border border-neutral-gray-200 bg-neutral-light px-3 font-sans text-[15px] text-ink aria-invalid:border-[#c62828]'
+  'mt-1.5 block w-full rounded-lg border border-[#8a97ab] bg-neutral-light px-4 font-sans text-base text-brand-ink placeholder:text-[#667085] focus-visible:outline-brand-blue-bright aria-invalid:border-[#c62828]'
+const alturaClasse = 'h-11 xl:h-[2.9rem]'
 ---
 
-<form
-  data-cotacao
-  method="post"
-  action="/api/lead"
-  novalidate
-  class="w-full rounded-2xl border border-neutral-gray-200/70 bg-neutral-light p-5 shadow-[0_14px_32px_-26px_rgba(0,24,48,0.5)] sm:p-7"
->
-  <div class="grid gap-4 sm:grid-cols-2">
+<form data-cotacao method="post" action="/api/lead" novalidate>
+  <div class="grid gap-x-6 gap-y-4 sm:grid-cols-2 xl:gap-y-[1.1rem]">
     {campos.map((c) => (
       <div>
         <label for={`campo-${c.id}`} class={rotuloClasse}>
@@ -47,7 +45,7 @@ const campoClasse =
           type={c.tipo}
           autocomplete={c.auto}
           required
-          class={`h-11 ${campoClasse}`}
+          class={`${alturaClasse} ${campoClasse}`}
         />
       </div>
     ))}
@@ -55,12 +53,22 @@ const campoClasse =
       <label for="campo-interesse" class={rotuloClasse}>
         Interesse
       </label>
-      <select id="campo-interesse" name="interesse" class={`h-11 ${campoClasse}`}>
-        <option value="">Selecione</option>
-        {interesses.map((i) => (
-          <option>{i}</option>
-        ))}
-      </select>
+      <div class="relative">
+        <select
+          id="campo-interesse"
+          name="interesse"
+          class={`appearance-none pr-10 ${alturaClasse} ${campoClasse}`}
+        >
+          <option value="">Selecione</option>
+          {interesses.map((i) => (
+            <option>{i}</option>
+          ))}
+        </select>
+        <Icon
+          name="chevron-down"
+          class="pointer-events-none absolute top-1/2 right-1.5 size-5 -translate-y-1/2 stroke-[3] text-brand-ink"
+        />
+      </div>
     </div>
     <div class="sm:col-span-2">
       <label for="campo-mensagem" class={rotuloClasse}>
@@ -71,7 +79,7 @@ const campoClasse =
         name="mensagem"
         rows="4"
         placeholder="Vazão, pressão, contaminantes ou código do elemento"
-        class={`py-2.5 ${campoClasse}`}
+        class={`min-h-24 py-2.5 xl:h-[7.1rem] ${campoClasse}`}
       ></textarea>
     </div>
     {/* Armadilha para robôs: gente não vê nem preenche */}
@@ -84,7 +92,7 @@ const campoClasse =
   <button
     type="submit"
     data-cta="cotacao-enviar"
-    class="mt-5 inline-flex w-full items-center justify-center bg-accent-orange px-6 py-3.5 font-sans text-[15px] font-semibold text-neutral-light transition-colors duration-200 hover:bg-accent-orange-dark disabled:opacity-60 sm:w-auto"
+    class="mt-5 inline-flex w-full items-center justify-center rounded-lg bg-[#015ce0] px-6 py-3.5 font-sans text-base font-bold text-neutral-light transition-colors duration-200 hover:bg-brand-blue focus-visible:outline-brand-blue-bright disabled:opacity-60 sm:w-auto sm:px-11 xl:mt-[1.4rem] xl:py-3 xl:text-[clamp(1.05rem,1.32vw,1.25rem)] xl:leading-[1.4]"
   >
     {cta.primary}
   </button>

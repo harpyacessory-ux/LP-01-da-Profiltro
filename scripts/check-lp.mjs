@@ -189,8 +189,8 @@ for (const f of astroFiles) {
 
 /* A8. Estrutura fixa: assinaturas do Header, Hero, Cotação e Footer ---------- */
 {
-  // Desvios desta LP (docs/BRIEFING.md): sem `data-cta="cotacao-whatsapp"` no QuoteForm — o briefing decidiu
-  // não usar WhatsApp — e Header e Hero conferidos pelo topo claro que o responsável pediu em 22/12/2026.
+  // Desvios desta LP (docs/BRIEFING.md): as quatro peças são conferidas pelo visual que o responsável pediu
+  // em 22/12/2026, e o QuoteForm não tem `data-cta="cotacao-whatsapp"`, porque o briefing decidiu não usar WhatsApp.
   const expect = {
     'Header.astro': ['sticky top-0 z-50', 'bg-neutral-light', 'data-cta="header-cta"'],
     'Hero.astro': [
@@ -203,11 +203,12 @@ for (const f of astroFiles) {
     ],
     'QuoteForm.astro': [
       'id="cotacao"',
-      'lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]',
-      'order-2 w-full lg:order-1',
+      'lg:grid-cols-[minmax(0,550fr)_minmax(0,810fr)]',
+      'quote-shape',
+      '<slot name="shortcode">',
     ],
     'Footer.astro': [
-      'navy-premium border-t border-white/15',
+      '<footer class="bg-primary-dark">',
       'getFullYear()',
       '<address',
       'noopener noreferrer',
@@ -225,18 +226,8 @@ for (const f of astroFiles) {
     for (const n of needles) if (!s.includes(n)) fail(f, `estrutura fixa alterada: falta "${n}"`)
   }
 
-  // A seção de Cotação é a única que pode trazer o ritmo de fechamento embutido.
-  const quote = rawRead(join(SRC, 'components', 'QuoteForm.astro'))
-  if (!quote.includes(RHYTHMS[CONVERSION_RHYTHM].class))
-    fail(
-      join(SRC, 'components', 'QuoteForm.astro'),
-      `a Cotação deve usar o ritmo de fechamento "${RHYTHMS[CONVERSION_RHYTHM].class}"`,
-    )
-  if (!quote.includes(TONES[CONVERSION_TONE].class))
-    fail(
-      join(SRC, 'components', 'QuoteForm.astro'),
-      `a Cotação deve usar o fundo "${TONES[CONVERSION_TONE].class}"`,
-    )
+  // O fundo e o respiro da Cotação são os da imagem: o ritmo `close` continua valendo só para conferir a
+  // distância da última seção até ela, mais abaixo.
 }
 
 /* A9. rhythm.mjs e layout.ts não podem divergir ----------------------------- */

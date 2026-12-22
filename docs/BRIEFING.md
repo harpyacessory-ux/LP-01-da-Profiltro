@@ -78,7 +78,7 @@ No mesmo dia, o responsável enviou a imagem da vitrine. Vale a mesma regra do t
 
 A imagem termina no card azul e não mostra os três drenos. Eles seguem na linha de baixo, no mesmo estilo, porque são um dos dois grupos de anúncio. A âncora `#drenos` para no card azul. As fotos são as reais, e não as redesenhadas da imagem.
 
-O título usa `accent="blue"` em `SectionHeader` e `Eyebrow`. As seções que ainda não foram redesenhadas continuam no laranja do padrão.
+O título usa `accent="blue"` em `SectionHeader` e `Eyebrow`.
 
 ## Tabela e dados para a cotação
 
@@ -126,6 +126,21 @@ Ainda em 22/12/2026, a imagem dos diferenciais trocou o bloco navy por fundo cla
 
 Os produtos são as fotos reais: a imagem deformou o rótulo do filtro e trocou o dreno da base por uma rosca. A foto tem duas camadas, como a do topo, para o filtro nunca ser cortado: `cenario.jpg` é o ambiente e `pessoa.png` são os produtos, com sombra e reflexo.
 
+## Cotação e rodapé
+
+A última imagem de 22/12/2026 fecha a página. Vale a mesma regra: a imagem prevalece.
+
+| Agora                                                                                                      | Antes                             |
+| ---------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| Texto à esquerda, em painel azul de lado inclinado que sai pela borda da tela; empilhado abaixo de 1024 px | Texto à direita, sobre fundo navy |
+| Formulário e nota de LGPD em um cartão branco                                                              | Nota abaixo do cartão             |
+| Botão de envio azul                                                                                        | Botão laranja                     |
+| Rodapé liso, com texto maior e o alfinete em laranja                                                       | Rodapé com textura e texto menor  |
+
+Dois erros de escrita da imagem não entraram: "Moutran" continua "Moutram", como no briefing, no site do cliente e nos Correios, e "Líquídos" continua "Líquidos".
+
+No WordPress, o formulário do plugin entra dentro do cartão branco. Se ele trouxer fundo ou borda próprios, desligue no plugin, para não ficar um cartão dentro do outro.
+
 ## Desvios do padrão
 
 Pedidos pelo briefing:
@@ -133,20 +148,20 @@ Pedidos pelo briefing:
 | Onde                      | O que mudou                                                                                         |
 | ------------------------- | --------------------------------------------------------------------------------------------------- |
 | `Button`, `Header`, cards | CTA é link para `#cotacao`, e não `<button class="btn-slave-whats">`: nenhum botão leva ao WhatsApp |
-| `QuoteForm.astro`         | Sem o botão "Chamar no WhatsApp". A assinatura correspondente saiu do `scripts/check-lp.mjs`        |
+| `QuoteForm.astro`         | Sem o botão "Chamar no WhatsApp". O `scripts/check-lp.mjs` confere o desenho novo da seção          |
 | CTA secundário            | "Enviar código do elemento", no lugar de "Identifique seu produto"                                  |
 
 Correções e ajustes de layout:
 
-| Onde                      | O que mudou                                                                                                                                     |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `WhyBrand.astro`          | **Defeito da biblioteca:** falta `data-why` na raiz, e as setas do celular não respondem. Aqui a seção foi redesenhada e não tem mais setas     |
-| `Layout.astro`            | **Defeito do template:** o preload da foto do hero pedia WebP e o navegador usava AVIF, baixando duas vezes. Imagem de compartilhamento própria |
-| `SpecTable.astro`         | Continua tabela no celular. Em cards, as 10 linhas viravam 40 e o código do elemento saía cortado                                               |
-| `scripts/ficha.mjs`       | **Defeito do template:** recusava ícones com hífen no nome, como `arrow-right`                                                                  |
-| `data/icons.ts`           | No ícone `sliders`, as linhas param na borda dos círculos, em vez de atravessá-los                                                              |
-| `Footer`                  | Só pontos de quebra, para nada estourar entre 640 e 1279 px                                                                                     |
-| `diferenciais/pessoa.png` | Produto em corte e elementos filtrantes, no lugar da pessoa recortada: não há foto de equipe no material                                        |
+| Onde                      | O que mudou                                                                                                                                            |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `WhyBrand.astro`          | **Defeito da biblioteca:** falta `data-why` na raiz, e as setas do celular não respondem. Aqui a seção foi redesenhada e não tem mais setas            |
+| `Layout.astro`            | **Defeito do template:** o preload da foto do hero pedia WebP e o navegador usava AVIF, baixando duas vezes. Imagem de compartilhamento própria        |
+| `SpecTable.astro`         | Continua tabela no celular. Em cards, as 10 linhas viravam 40 e o código do elemento saía cortado                                                      |
+| `scripts/ficha.mjs`       | **Defeito do template:** recusava ícones com hífen no nome, como `arrow-right`                                                                         |
+| `data/icons.ts`           | No ícone `sliders`, as linhas param na borda dos círculos, em vez de atravessá-los. `sliders-wide` e `factory-chimney` são novos, da imagem da cotação |
+| `Footer`                  | Visual da imagem. Em uma linha só a partir de 1280 px, para nada estourar                                                                              |
+| `diferenciais/pessoa.png` | Produto em corte e elementos filtrantes, no lugar da pessoa recortada: não há foto de equipe no material                                               |
 
 ### Chat e formulário na Vercel
 
@@ -188,16 +203,16 @@ As montagens são ilustrativas: não mostram uma instalação da PROFILTRO. Troq
 
 ## Pendências
 
-| O que falta                                                                 | Quem resolve      |
-| --------------------------------------------------------------------------- | ----------------- |
-| **Destino dos leads** (plugin no WordPress ou `LEAD_WEBHOOK_URL` na Vercel) | agência           |
-| Valores dos shortcodes de chat e formulário                                 | agência           |
-| Domínio e URL final (`site.url` ainda é o endereço da Vercel)               | cliente           |
-| Medição: `PUBLIC_GTM_ID` na Vercel                                          | agência           |
-| Pergunta sobre preço, família sem resposta na página                        | cliente e agência |
-| Documento de autorização de uso da marca Parker                             | cliente           |
-| Fichas OIL-X vigentes (as usadas são de 2021) e o tamanho mais vendido      | cliente           |
-| Fotos reais de aplicação e de instalação, vetor da logo e CEP               | cliente           |
+| O que falta                                                                                            | Quem resolve      |
+| ------------------------------------------------------------------------------------------------------ | ----------------- |
+| **Destino dos leads** (plugin no WordPress ou `LEAD_WEBHOOK_URL` na Vercel)                            | agência           |
+| Valores dos shortcodes de chat e formulário                                                            | agência           |
+| Domínio e URL final (`site.url` ainda é o endereço da Vercel)                                          | cliente           |
+| Medição: `PUBLIC_GTM_ID` na Vercel                                                                     | agência           |
+| Pergunta sobre preço, família sem resposta na página                                                   | cliente e agência |
+| Documento de autorização de uso da marca Parker                                                        | cliente           |
+| Fichas OIL-X vigentes (as usadas são de 2021) e o tamanho mais vendido                                 | cliente           |
+| Fotos reais de aplicação e de instalação, vetor da logo e confirmação do CEP (nos Correios, 13208-360) | cliente           |
 
 ## Estado da entrega
 

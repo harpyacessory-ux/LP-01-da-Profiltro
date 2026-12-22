@@ -140,8 +140,8 @@ export const quote = {
   title: 'Informe os dados da aplicação e solicite uma cotação técnica.',
   text: 'Atendimento B2B para especificação e reposição conforme a necessidade, em todo o estado de São Paulo.',
   trust: [
-    { icon: 'sliders', label: 'Seleção técnica' },
-    { icon: 'factory', label: 'Atendimento B2B' },
+    { icon: 'sliders-wide', label: 'Seleção técnica' },
+    { icon: 'factory-chimney', label: 'Atendimento B2B' },
     { icon: 'pin', label: 'Atendimento em todo o estado de SP' },
   ],
   /** Nota de LGPD exibida abaixo do formulário. */

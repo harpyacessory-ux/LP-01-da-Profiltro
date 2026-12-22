@@ -17,6 +17,8 @@ export const iconPaths = {
     '<ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V6"/>',
   sliders:
     '<path d="M4 6h8M16 6h4M4 12h1M9 12h11M4 18h11M19 18h1"/><circle cx="14" cy="6" r="2"/><circle cx="7" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+  'sliders-wide':
+    '<path d="M2.3 4.8h2.6M8.9 4.8h12.8M2.3 12h1.4M7.7 12h14M2.3 19.2h13.4M19.7 19.2h2"/><circle cx="6.9" cy="4.8" r="1.8"/><circle cx="5.7" cy="12" r="1.8"/><circle cx="17.7" cy="19.2" r="1.8"/>',
   tag: '<path d="m20.5 12.7-8.2-8.2A2.7 2.7 0 0 0 10.4 3.7H6.2A2.7 2.7 0 0 0 3.5 6.4v4.2c0 .7.3 1.4.8 1.9l8.2 8.2c1 1 2.7 1 3.7 0l4.3-4.3c1-1 1-2.7 0-3.7Z"/><circle cx="8" cy="8.5" r="1.4"/>',
   hash: '<path d="M9 3.5 7 20.5M17 3.5l-2 17M4 8.5h16M3.4 15.5h16"/>',
   camera:
@@ -71,6 +73,8 @@ export const iconPaths = {
     '<path d="M3 21h18"/><path d="M5 21V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v16"/><path d="M17 21v-8a1 1 0 0 1 1.5-.9l1.5.9v8"/><path d="M8 8h2"/><path d="M8 11h2"/><path d="M8 14h2"/>',
   factory:
     '<path d="M3 21h18"/><path d="M4 21V9l6 3V9l6 3V5l4 2v14"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/><path d="M16 11h.01"/><path d="M12 15h.01"/><path d="M8 13h.01"/>',
+  'factory-chimney':
+    '<path d="M1.9 21.8v-9l5.6-2.8v3.5l5.8-3.4v3.2l3.6-1.5V2.4h3.6v9.4H22v10Z"/><g stroke-width="1"><rect x="5" y="16.2" width="2.4" height="2.4"/><rect x="10.6" y="16.2" width="2.4" height="2.4"/><rect x="16.1" y="16.2" width="2.4" height="2.4"/></g>',
   file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>',
   chip: '<rect x="6" y="6" width="12" height="12" rx="1"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v3"/><path d="M15 2v3"/><path d="M9 19v3"/><path d="M15 19v3"/><path d="M2 9h3"/><path d="M2 15h3"/><path d="M19 9h3"/><path d="M19 15h3"/>',
   dots: '<path d="M5 12h.01"/><path d="M12 12h.01"/><path d="M19 12h.01"/>',

@@ -299,16 +299,16 @@
           "dir": "diferenciais",
           "match": "cenario",
           "files": "cenario.jpg",
-          "spec": "Cenário/bancada 1600×900, sangra à direita do bloco navy",
+          "spec": "Ambiente da foto em curva, 1600×1080, com a bancada a partir de 70% da altura",
           "width": 1600,
-          "height": 900,
+          "height": 1080,
           "alpha": false
         },
         {
           "dir": "diferenciais",
           "match": "pessoa",
           "files": "pessoa.png",
-          "spec": "Pessoa recortada de corpo inteiro, 1220×1000, fundo transparente",
+          "spec": "Produtos recortados com sombra e reflexo, 1220×1000, fundo transparente",
           "width": 1220,
           "height": 1000,
           "alpha": true

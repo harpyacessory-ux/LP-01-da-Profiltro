@@ -112,7 +112,19 @@ Três pontos não copiam a imagem, de propósito:
 - os produtos são as fotos reais, com a marca Parker, que a imagem apagou;
 - o risco claro sobre o botão das perguntas não entrou.
 
-O fundo das perguntas encosta no bloco navy dos diferenciais, que por isso ficou sem respiro em cima (`pt-0!`).
+As ondas da base se dissolvem no fundo claro dos diferenciais, que vêm logo abaixo. Na imagem elas terminam retas, porque a seção seguinte não aparece.
+
+## Diferenciais
+
+Ainda em 22/12/2026, a imagem dos diferenciais trocou o bloco navy por fundo claro. Vale a mesma regra: a imagem prevalece.
+
+| Agora                                                                          | Antes                                                             |
+| ------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| Fundo claro, com a foto em curva até a borda direita e formas azuis atrás dela | Bloco navy em largura total                                       |
+| Cinco diferenciais em uma faixa, separados por linhas; em lista no celular     | Cinco cards sobre a base do bloco; carrossel com setas no celular |
+| Detalhes e botão em azul (botão `cobalt`)                                      | Detalhes e botão em laranja                                       |
+
+Os produtos são as fotos reais: a imagem deformou o rótulo do filtro e trocou o dreno da base por uma rosca. A foto tem duas camadas, como a do topo, para o filtro nunca ser cortado: `cenario.jpg` é o ambiente e `pessoa.png` são os produtos, com sombra e reflexo.
 
 ## Desvios do padrão
 
@@ -128,10 +140,11 @@ Correções e ajustes de layout:
 
 | Onde                      | O que mudou                                                                                                                                     |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `WhyBrand.astro`          | **Defeito da biblioteca:** faltava `data-why` na raiz, e as setas do celular não respondiam. Também: véu próprio no celular e foto sem emenda   |
+| `WhyBrand.astro`          | **Defeito da biblioteca:** falta `data-why` na raiz, e as setas do celular não respondem. Aqui a seção foi redesenhada e não tem mais setas     |
 | `Layout.astro`            | **Defeito do template:** o preload da foto do hero pedia WebP e o navegador usava AVIF, baixando duas vezes. Imagem de compartilhamento própria |
 | `SpecTable.astro`         | Continua tabela no celular. Em cards, as 10 linhas viravam 40 e o código do elemento saía cortado                                               |
 | `scripts/ficha.mjs`       | **Defeito do template:** recusava ícones com hífen no nome, como `arrow-right`                                                                  |
+| `data/icons.ts`           | No ícone `sliders`, as linhas param na borda dos círculos, em vez de atravessá-los                                                              |
 | `Footer`                  | Só pontos de quebra, para nada estourar entre 640 e 1279 px                                                                                     |
 | `diferenciais/pessoa.png` | Produto em corte e elementos filtrantes, no lugar da pessoa recortada: não há foto de equipe no material                                        |
 
@@ -157,8 +170,8 @@ Os valores dos shortcodes são os padrões do plugin: o briefing não informou o
 | `heroProdutos.png`                        | **Montagem:** OIL-X, CDV e HDF dos catálogos do site da PROFILTRO, com sombra                                                                     |
 | `aplicacoes/aplicacao-1, 2, 4.png`        | **Montagem:** WS, OIL-X e secador, HDE-X e HDF dos catálogos do site da PROFILTRO, com sombra, sobre o ambiente desfocado da imagem de referência |
 | `aplicacoes/aplicacao-3.png`              | Foto de linha de envase do site da PROFILTRO, só recortada                                                                                        |
-| `diferenciais/cenario.jpg`                | Foto institucional do site da PROFILTRO, espelhada e em tom azul                                                                                  |
-| `diferenciais/pessoa.png`                 | **Montagem:** OIL-X em corte e elementos, dos catálogos do site                                                                                   |
+| `diferenciais/cenario.jpg`                | **Ilustrativa:** ambiente da imagem de referência dos diferenciais, sem os produtos                                                               |
+| `diferenciais/pessoa.png`                 | **Montagem:** OIL-X em corte e elementos, dos catálogos do site, com sombra e reflexo                                                             |
 | `og.jpg`                                  | Imagem de compartilhamento, com a mesma arte e o mesmo título do topo                                                                             |
 
 As montagens são ilustrativas: não mostram uma instalação da PROFILTRO. Troque pelas fotos reais quando o cliente enviar.
@@ -188,7 +201,7 @@ As montagens são ilustrativas: não mostram uma instalação da PROFILTRO. Troq
 
 ## Estado da entrega
 
-- [x] Todas as imagens entregues (três cenas e os produtos do topo são montagens)
+- [x] Todas as imagens entregues (três cenas, os produtos do topo e os dos diferenciais são montagens)
 - [x] `check:lp`, lint, prettier, tipos e as duas builds passam em 22/12/2026
 - [x] Padrão B2 versão `2.8.0`
 - [ ] Destino dos leads configurado

@@ -1,8 +1,7 @@
 /**
  * Dados da seção "Diferenciais" (biblioteca B2, fase: autoridade).
  *
- * Bloco navy em largura total com a frase de autoridade e a pessoa recortada, e 5
- * cards sobrepostos à base do bloco. São 5 exatos: o grid é `lg:grid-cols-5`.
+ * Texto e foto em curva, com os 5 diferenciais em uma faixa abaixo. São 5 exatos: a faixa tem 5 colunas.
  */
 import type { IconName } from '@data/icons'
 import type { Photo } from '@data/types'
@@ -20,8 +19,8 @@ export const why = {
   eyebrow: 'Por que a PROFILTRO',
   titleLines: ['Condensado não pode', 'chegar ao processo.'],
   text: 'A água condensada causa corrosão da tubulação e danos a válvulas, cilindros e ferramentas pneumáticas. Óleo, água e partículas podem afetar equipamentos e processos.',
-  scene: { src: cenario, alt: 'Tanque de processo em aço inoxidável em área produtiva' },
-  /** No lugar da pessoa recortada (sem foto de equipe no material): produto em corte e elementos. */
+  scene: { src: cenario, alt: 'Bancada de aço em área industrial com tubulação' },
+  /** No lugar da pessoa recortada (sem foto de equipe no material): produtos, com sombra e reflexo próprios. */
   person: { src: pessoa, alt: 'Filtro Parker OIL-X em corte e elementos filtrantes' },
   reasons: [
     {

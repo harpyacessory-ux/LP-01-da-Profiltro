@@ -7,7 +7,7 @@
  * JSON-LD `FAQPage` com as mesmas perguntas.
  *
  * `tone` e `rhythm`, que a página passa pela composição, não são lidos aqui: o fundo e o respiro são os da
- * imagem. O fundo encosta no bloco navy dos diferenciais, que por isso não tem respiro em cima.
+ * imagem. Os diferenciais vêm logo abaixo, em fundo claro: as ondas da base se dissolvem nele.
  */
 import SectionHeader from '@components/SectionHeader.astro'
 import Icon from '@components/Icon.astro'
@@ -97,7 +97,10 @@ for (let i = 0; i < 20; i++)
   </div>
 
   <div class="pointer-events-none absolute inset-x-0 bottom-0 hidden lg:block" aria-hidden="true">
-    <svg class="absolute bottom-0 left-0 w-[41rem]" viewBox="0 0 656 87">
+    <svg
+      class="absolute bottom-0 left-0 w-[41rem] [mask-image:linear-gradient(to_bottom,black_30%,transparent)]"
+      viewBox="0 0 656 87"
+    >
       <path
         d="M0 1C50 22 110 55 160 72C190 82 225 87 262 87H0Z"
         fill="url(#perguntas-onda-1)"

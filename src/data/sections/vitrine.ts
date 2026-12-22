@@ -1,11 +1,8 @@
 /**
  * Dados da seção "Vitrine de produtos" (biblioteca B2, fase: oferta).
  *
- * De 6 a 24 itens com foto e nome. `description` é tudo ou nada: ou todos os
- * itens têm a frase, ou nenhum tem — o componente recusa a mistura no build.
- *
- * `groups` vazio deixa a vitrine em grade. Com grupos, cada um vira uma
- * prateleira própria, com a logo (ou o nome) no cabeçalho.
+ * Fotos recortadas rente ao produto, com fundo transparente: o cartão ajusta cada uma pela base.
+ * O primeiro grupo vira o cabeçalho da grade; os seguintes, um cartão azul antes dos seus produtos.
  */
 import type { Photo } from '@data/types'
 
@@ -17,25 +14,26 @@ import produto5 from '@assets/vitrine/produto-5.png'
 import produto6 from '@assets/vitrine/produto-6.png'
 import produto7 from '@assets/vitrine/produto-7.png'
 import produto8 from '@assets/vitrine/produto-8.png'
-import marca1 from '@assets/vitrine/marca-1.png'
 
-/** Marca, linha ou família. `logo` é opcional: sem ela, vale o nome. */
+/** Linha de produtos, que corresponde a um grupo de anúncio. */
 export interface ShowcaseGroup {
   id: string
   label: string
   /** Frase curta sob o nome do grupo. */
   text: string
-  /** Âncora da prateleira, para sitelinks e URL final por grupo de anúncio. */
+  /** Âncora do grupo, para sitelinks e URL final por grupo de anúncio. */
   anchor: string
-  logo: Photo | null
 }
 
 export interface ShowcaseItem {
   id: string
-  /** id de um grupo de `groups`, ou '' quando a vitrine não é agrupada. */
+  /** id de um grupo de `groups`. */
   group: string
+  /** Vai para o campo "Interesse" do formulário. */
   title: string
-  /** 1 frase, 50–90 caracteres. '' quando a vitrine é só foto e nome. */
+  /** O mesmo título, quebrado como aparece no cartão. */
+  titleLines: readonly [string, string]
+  /** 1 frase, 50–90 caracteres. */
   description: string
   photo: Photo
 }
@@ -50,14 +48,12 @@ export const showcase = {
       label: 'Filtração OIL-X',
       text: 'Controle de óleo, água e partículas conforme a aplicação.',
       anchor: 'filtracao',
-      logo: { src: marca1, alt: 'Parker domnick hunter' },
     },
     {
       id: 'hyperdrain',
       label: 'Drenos Hyperdrain',
       text: 'Drenagem de condensado conforme a instalação.',
       anchor: 'drenos',
-      logo: { src: marca1, alt: 'Parker domnick hunter' },
     },
   ],
   items: [
@@ -65,6 +61,7 @@ export const showcase = {
       id: 'ws',
       group: 'oil-x',
       title: 'Separador de condensado WS',
+      titleLines: ['Separador de', 'condensado WS'],
       description: 'Separa líquidos a granel e protege secadores e filtros seguintes.',
       photo: { src: produto1, alt: 'Separadores de condensado Parker WS em cinco tamanhos' },
     },
@@ -72,6 +69,7 @@ export const showcase = {
       id: 'oil-x-pre',
       group: 'oil-x',
       title: 'OIL-X pré-filtros',
+      titleLines: ['OIL-X', 'pré-filtros'],
       description: 'Coalescência AO/AA: reduz aerossóis de óleo, água e partículas.',
       photo: { src: produto2, alt: 'Filtros coalescentes Parker OIL-X em cinco tamanhos' },
     },
@@ -79,6 +77,7 @@ export const showcase = {
       id: 'oil-x-pos',
       group: 'oil-x',
       title: 'OIL-X pós-filtros',
+      titleLines: ['OIL-X', 'pós-filtros'],
       description: 'Reduzem partículas secas conforme o grau e a configuração.',
       photo: {
         src: produto3,
@@ -89,6 +88,7 @@ export const showcase = {
       id: 'ovr',
       group: 'oil-x',
       title: 'OVR carvão ativado',
+      titleLines: ['OVR', 'carvão ativado'],
       description: 'Reduz vapores de óleo; exige pré-filtração antes do elemento.',
       photo: { src: produto4, alt: 'Filtro de carvão ativado Parker OVR em torre' },
     },
@@ -96,6 +96,7 @@ export const showcase = {
       id: 'acs',
       group: 'oil-x',
       title: 'OIL-X ACS carvão ativado',
+      titleLines: ['OIL-X ACS', 'carvão ativado'],
       description: 'Carvão ativado para tratamento complementar do vapor de óleo.',
       photo: { src: produto5, alt: 'Filtros de carvão ativado Parker OIL-X ACS' },
     },
@@ -103,6 +104,7 @@ export const showcase = {
       id: 'cdv',
       group: 'hyperdrain',
       title: 'CDV dreno temporizado',
+      titleLines: ['CDV', 'dreno temporizado'],
       description: 'Dreno compacto com filtro de aço inox e válvula manual de série.',
       photo: { src: produto6, alt: 'Dreno temporizado Parker CDV' },
     },
@@ -110,6 +112,7 @@ export const showcase = {
       id: 'hde-x',
       group: 'hyperdrain',
       title: 'HDE-X dreno eletrônico',
+      titleLines: ['HDE-X', 'dreno eletrônico'],
       description: 'Perda zero de ar, sem programação nem calibração, com alarme.',
       photo: { src: produto7, alt: 'Drenos eletrônicos Parker HDE-X em quatro tamanhos' },
     },
@@ -117,6 +120,7 @@ export const showcase = {
       id: 'hdf',
       group: 'hyperdrain',
       title: 'HDF dreno mecânico',
+      titleLines: ['HDF', 'dreno mecânico'],
       description: 'Dreno de boia com perda zero de ar; dispensa energia elétrica.',
       photo: { src: produto8, alt: 'Dreno mecânico de boia Parker HDF' },
     },

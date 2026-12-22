@@ -45,7 +45,7 @@ A vitrine vem antes da tabela para cada grupo de anúncio encontrar primeiro o p
 
 ## Topo da página
 
-Depois da primeira publicação, em 22/12/2026, o responsável enviou uma imagem e pediu o topo igual a ela. Cabeçalho, hero, provas e necessidades seguem essa imagem, mesmo onde ela contraria o padrão B2 ou a copy do briefing. O resto da página não mudou.
+Depois da primeira publicação, em 22/12/2026, o responsável enviou uma imagem e pediu o topo igual a ela. Cabeçalho, hero, provas e necessidades seguem essa imagem, mesmo onde ela contraria o padrão B2 ou a copy do briefing.
 
 | Agora                                                                                                  | Antes                                                                                          |
 | ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
@@ -65,16 +65,30 @@ Três pontos não copiam a imagem, de propósito:
 
 O topo usa `--container-top` (1440 px), mais largo que as seções. Os produtos ficam em camada separada do ambiente para nunca serem cortados.
 
+## Vitrine
+
+No mesmo dia, o responsável enviou a imagem da vitrine. Vale a mesma regra do topo: a imagem prevalece sobre o padrão e sobre o briefing.
+
+| Agora                                                               | Antes                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Três colunas, com a foto à esquerda do texto; uma coluna no celular | Cinco cards por linha; trilho horizontal com setas no celular |
+| O grupo Drenos Hyperdrain entra como card azul, que abre a cotação  | Cabeçalho com nome, frase e logo                              |
+| Sem a logo Parker domnick hunter                                    | Logo ao lado do nome de cada grupo (briefing)                 |
+| Título maior e detalhes em azul                                     | Detalhes em laranja                                           |
+
+A imagem termina no card azul e não mostra os três drenos. Eles seguem na linha de baixo, no mesmo estilo, porque são um dos dois grupos de anúncio. A âncora `#drenos` para no card azul. As fotos são as reais, e não as redesenhadas da imagem.
+
+O título usa `accent="blue"` em `SectionHeader` e `Eyebrow`. As seções que ainda não foram redesenhadas continuam no laranja do padrão.
+
 ## Desvios do padrão
 
 Pedidos pelo briefing:
 
-| Onde                      | O que mudou                                                                                                                               |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `Button`, `Header`, cards | CTA é link para `#cotacao`, e não `<button class="btn-slave-whats">`: nenhum botão leva ao WhatsApp                                       |
-| `QuoteForm.astro`         | Sem o botão "Chamar no WhatsApp". A assinatura correspondente saiu do `scripts/check-lp.mjs`                                              |
-| CTA secundário            | "Enviar código do elemento", no lugar de "Identifique seu produto"                                                                        |
-| `ProductShowcase.astro`   | Cabeçalho do grupo com nome, frase e logo, porque os dois grupos são da mesma marca; colunas conforme o número de itens; âncora por grupo |
+| Onde                      | O que mudou                                                                                         |
+| ------------------------- | --------------------------------------------------------------------------------------------------- |
+| `Button`, `Header`, cards | CTA é link para `#cotacao`, e não `<button class="btn-slave-whats">`: nenhum botão leva ao WhatsApp |
+| `QuoteForm.astro`         | Sem o botão "Chamar no WhatsApp". A assinatura correspondente saiu do `scripts/check-lp.mjs`        |
+| CTA secundário            | "Enviar código do elemento", no lugar de "Identifique seu produto"                                  |
 
 Correções e ajustes de layout:
 
@@ -102,9 +116,8 @@ Os valores dos shortcodes são os padrões do plugin: o briefing não informou o
 
 | Arquivo em `src/assets`                   | Origem                                                                                                               |
 | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `vitrine/produto-1, 2, 3, 5, 6, 7, 8.png` | Pacote do cliente: WS, OIL-X pré e pós, ACS, CDV, HDE-X e HDF                                                        |
+| `vitrine/produto-1, 2, 3, 5, 6, 7, 8.png` | Pacote do cliente, recortadas rente: WS, OIL-X pré e pós, ACS, CDV, HDE-X e HDF                                      |
 | `vitrine/produto-4.png` (OVR)             | Catálogo Parker OIL-X publicado no site da PROFILTRO, recortado. O pacote não trazia foto do OVR                     |
-| `vitrine/marca-1.png`                     | Pacote do cliente (logo Parker domnick hunter)                                                                       |
 | `LOGO.png`                                | Catálogo em PDF do site da PROFILTRO, em resolução maior que a do pacote, recortado rente                            |
 | `heroBg.jpg`                              | **Ilustrativa:** ambiente da imagem de referência do topo, sem os produtos e os textos                               |
 | `heroProdutos.png`                        | **Montagem:** OIL-X, CDV e HDF dos catálogos do site da PROFILTRO, com sombra                                        |
@@ -135,7 +148,7 @@ As montagens são ilustrativas: não mostram uma instalação da PROFILTRO. Troq
 | Domínio e URL final (`site.url` ainda é o endereço da Vercel)               | cliente           |
 | Medição: `PUBLIC_GTM_ID` na Vercel                                          | agência           |
 | Pergunta sobre preço, família sem resposta na página                        | cliente e agência |
-| Documento de autorização de uso da logo Parker                              | cliente           |
+| Documento de autorização de uso da marca Parker                             | cliente           |
 | Fichas OIL-X vigentes (as usadas são de 2021) e o tamanho mais vendido      | cliente           |
 | Fotos reais de aplicação e de instalação, vetor da logo e CEP               | cliente           |
 

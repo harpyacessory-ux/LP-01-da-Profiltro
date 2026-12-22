@@ -73,19 +73,8 @@
           "dir": "vitrine",
           "match": "produto-",
           "files": "uma foto por produto, 6 a 24",
-          "spec": "PNG/JPG 800×600 (4:3), produto centrado, fundo branco ou transparente",
-          "width": 800,
-          "height": 600,
-          "alpha": null
-        },
-        {
-          "dir": "vitrine",
-          "match": "marca-",
-          "files": "uma logo por grupo (opcional)",
-          "spec": "PNG 400×160, fundo branco ou transparente",
-          "width": 400,
-          "height": 160,
-          "alpha": null
+          "spec": "PNG recortado rente ao produto, fundo transparente, 500 px ou mais de altura",
+          "alpha": true
         }
       ]
     },

@@ -1,6 +1,6 @@
 {
   "ficha": 1,
-  "gerado": "2026-12-22T15:01:10.893Z",
+  "gerado": "2026-12-22T15:50:45.824Z",
   "origem": "docs/FICHA-LP.md",
   "padrao": "2.8.0",
   "cliente": "PROFILTRO",
@@ -121,7 +121,7 @@
     "Compras"
   ],
   "marcas": {
-    "usarLogos": true,
+    "usarLogos": false,
     "nomes": [
       "Parker Hannifin",
       "domnick hunter"
@@ -215,14 +215,12 @@
           {
             "id": "oil-x",
             "label": "Filtração OIL-X",
-            "text": "Controle de óleo, água e partículas conforme a aplicação.",
-            "logo": "Parker domnick hunter"
+            "text": "Controle de óleo, água e partículas conforme a aplicação."
           },
           {
             "id": "hyperdrain",
             "label": "Drenos Hyperdrain",
-            "text": "Drenagem de condensado conforme a instalação.",
-            "logo": "Parker domnick hunter"
+            "text": "Drenagem de condensado conforme a instalação."
           }
         ],
         "items": [

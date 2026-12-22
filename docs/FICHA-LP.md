@@ -75,7 +75,7 @@ campanha:
 publico: [Manutenção e PCM, Utilidades, Engenharia de processos, Qualidade, Compras]
 
 marcas:
-  usarLogos: true
+  usarLogos: false
   nomes: [Parker Hannifin, domnick hunter]
   autorizacao: informada pelo usuário (o cliente tem autorização); documento ainda não anexado
 
@@ -138,11 +138,9 @@ blocos:
       - id: oil-x
         label: Filtração OIL-X
         text: Controle de óleo, água e partículas conforme a aplicação.
-        logo: Parker domnick hunter
       - id: hyperdrain
         label: Drenos Hyperdrain
         text: Drenagem de condensado conforme a instalação.
-        logo: Parker domnick hunter
     items:
       - id: ws
         group: oil-x
@@ -376,7 +374,7 @@ naoAplicado:
 
 LP de produto para a campanha "01 Filtração e drenos", grupos Filtração e Drenos, com a palavra-chave `filtro ar comprimido` no H1 e no título da aba. A campanha roda só no estado de São Paulo, e a página diz isso nas provas do topo, no selo e no texto da cotação.
 
-O topo (cabeçalho, hero, provas e necessidades) segue a imagem enviada pelo responsável em 22/12/2026, que prevalece sobre a copy do briefing nesse trecho. Ver `docs/BRIEFING.md`, "Topo da página".
+O topo e a vitrine seguem as imagens enviadas pelo responsável em 22/12/2026, que prevalecem sobre o briefing nesses trechos. A logo Parker saiu da vitrine por isso. Ver `docs/BRIEFING.md`, "Topo da página" e "Vitrine".
 
 A fase de oferta usa dois blocos: a vitrine com os 8 itens nos 2 grupos e a tabela técnica do OIL-X. A regra automática escolheria só um por fase; os dois entram porque a tabela é a única que responde à família de reposição. O mesmo vale para a autoridade, com perguntas frequentes e diferenciais.
 
@@ -396,7 +394,7 @@ O `check:lp` só confere palavras. Estas três regras dependem de leitura:
 | ------------------------------------------------------------------------------ | ----------------- |
 | Domínio e URL final da LP                                                      | cliente           |
 | Valores dos shortcodes de chat e formulário (a ficha usa os padrões do plugin) | agência           |
-| Documento de autorização de uso da logo Parker                                 | cliente           |
+| Documento de autorização de uso da marca Parker                                | cliente           |
 | CEP do endereço                                                                | cliente           |
 | Revisão vigente das fichas OIL-X e o tamanho mais vendido                      | cliente           |
 | Fotos próprias de aplicação e banner em instalação real                        | cliente           |

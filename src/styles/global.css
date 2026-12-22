@@ -16,7 +16,16 @@
   --color-ink: #1b2733;
   --color-ink-soft: #44546a;
 
+  /* Azuis do topo claro (cabeçalho, hero, provas e necessidades), medidos na imagem de referência. */
+  --color-brand-blue: #0148ca;
+  --color-brand-blue-dark: #0139a3;
+  --color-brand-blue-bright: #0154ef;
+  --color-brand-navy: #022659;
+  --color-brand-line: #dbe5f3;
+
   --container-page: 1320px;
+  /* O topo claro é mais largo que as seções, como na imagem de referência. */
+  --container-top: 1440px;
 
   /* Uma única família para títulos e corpo; o peso e o tracking fazem a hierarquia. */
   --font-display: 'Manrope', ui-sans-serif, system-ui, sans-serif;

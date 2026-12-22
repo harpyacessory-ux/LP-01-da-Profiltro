@@ -189,16 +189,16 @@ for (const f of astroFiles) {
 
 /* A8. Estrutura fixa: assinaturas do Header, Hero, Cotação e Footer ---------- */
 {
-  // Desvio desta LP (docs/BRIEFING.md): sem `data-cta="cotacao-whatsapp"` no QuoteForm — o briefing decidiu
-  // não usar WhatsApp. O resto da estrutura fixa continua conferido como no padrão.
+  // Desvios desta LP (docs/BRIEFING.md): sem `data-cta="cotacao-whatsapp"` no QuoteForm — o briefing decidiu
+  // não usar WhatsApp — e Header e Hero conferidos pelo topo claro que o responsável pediu em 22/12/2026.
   const expect = {
-    'Header.astro': ['sticky top-0 z-50', '-mt-3 -mb-10', 'rounded-b-xl', 'data-cta="header-cta"'],
+    'Header.astro': ['sticky top-0 z-50', 'bg-neutral-light', 'data-cta="header-cta"'],
     'Hero.astro': [
-      'grid-template-columns: minmax(0, 1fr) 270px 300px',
-      'right: var(--page-edge)',
-      'width: 1700px',
-      'lg:w-[300px]',
-      'data-hero-grid',
+      'data-hero',
+      'id="hero-curva"',
+      'data-cta="hero-primary"',
+      'data-cta="hero-secondary"',
+      'hero.needs.items',
       'fetchpriority="high"',
     ],
     'QuoteForm.astro': [
@@ -556,8 +556,10 @@ async function checkAssetSpecs(manifest) {
 
 /** Especificação das imagens da estrutura fixa, que não pertencem a nenhuma seção. */
 const FIXED_ASSET_SPECS = [
-  { dir: '.', match: 'LOGO', width: 240, height: 200, alpha: true },
-  { dir: '.', match: 'heroBg', width: 1981, height: 900, alpha: false },
+  // Topo claro desta LP: logo horizontal, foto 16:9 e produtos recortados em camada própria.
+  { dir: '.', match: 'LOGO', width: 480, height: 135, alpha: true },
+  { dir: '.', match: 'heroBg', width: 1920, height: 1080, alpha: false },
+  { dir: '.', match: 'heroProdutos', width: 860, height: 1080, alpha: true },
   { dir: 'brands', width: 400, height: 160, alpha: null },
 ]
 

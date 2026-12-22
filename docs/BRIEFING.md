@@ -43,13 +43,34 @@ A regra automática escolhe um bloco por fase e daria quatro seções: `vitrine`
 
 A vitrine vem antes da tabela para cada grupo de anúncio encontrar primeiro o próprio produto. Os demais blocos e o motivo de cada um ficar fora estão em `ficha.json`, campo `fora`.
 
+## Topo da página
+
+Depois da primeira publicação, em 22/12/2026, o responsável enviou uma imagem e pediu o topo igual a ela. Cabeçalho, hero, provas e necessidades seguem essa imagem, mesmo onde ela contraria o padrão B2 ou a copy do briefing. O resto da página não mudou.
+
+| Agora                                                                                                  | Antes                                                                                          |
+| ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| Cabeçalho branco, com slogan e CTA azul                                                                | Navy, com a logo em placa branca                                                               |
+| Hero claro, com foto em curva até a borda direita                                                      | Navy em três colunas                                                                           |
+| H1 "Filtro de ar comprimido e drenos para a sua indústria"                                             | "… e drenos Parker para a sua indústria" (briefing)                                            |
+| Subtítulo "Soluções Parker para filtração de ar comprimido, com seleção técnica para a sua aplicação." | Lista das linhas de produto (briefing)                                                         |
+| "Atendimento B2B para indústrias" abaixo dos botões                                                    | Etiqueta "Atendimento B2B" e aviso de que não atende uso residencial nem automotivo (briefing) |
+| Cinco cards em "O que você precisa resolver?", que abrem a cotação com o produto já escolhido          | Seletor dentro do card do chat                                                                 |
+| Chat do WordPress abaixo dos cards                                                                     | Na coluna direita do hero                                                                      |
+
+Três pontos não copiam a imagem, de propósito:
+
+- "apliicação" virou "aplicação";
+- a logo mantém as cores do arquivo do cliente;
+- os produtos são as fotos reais, porque os rótulos da imagem estavam deformados.
+
+O topo usa `--container-top` (1440 px), mais largo que as seções. Os produtos ficam em camada separada do ambiente para nunca serem cortados.
+
 ## Desvios do padrão
 
 Pedidos pelo briefing:
 
 | Onde                      | O que mudou                                                                                                                               |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `Hero.astro`              | Etiqueta "Atendimento B2B" e aviso de público; foto visível sob o texto, com véu mais forte à esquerda                                    |
 | `Button`, `Header`, cards | CTA é link para `#cotacao`, e não `<button class="btn-slave-whats">`: nenhum botão leva ao WhatsApp                                       |
 | `QuoteForm.astro`         | Sem o botão "Chamar no WhatsApp". A assinatura correspondente saiu do `scripts/check-lp.mjs`                                              |
 | CTA secundário            | "Enviar código do elemento", no lugar de "Identifique seu produto"                                                                        |
@@ -63,37 +84,35 @@ Correções e ajustes de layout:
 | `Layout.astro`            | **Defeito do template:** o preload da foto do hero pedia WebP e o navegador usava AVIF, baixando duas vezes. Imagem de compartilhamento própria |
 | `SpecTable.astro`         | Continua tabela no celular. Em cards, as 10 linhas viravam 40 e o código do elemento saía cortado                                               |
 | `SupportPanel.astro`      | Ícone acima do texto no celular, porque os rótulos são longos                                                                                   |
-| `Hero.astro`              | Corpo e espaços menores no celular, para o botão principal caber na primeira tela; provas em pé onde a coluna é estreita                        |
-| `Header`, `Footer`        | Só pontos de quebra e corpo do slogan, para nada estourar entre 640 e 1279 px                                                                   |
+| `Footer`                  | Só pontos de quebra, para nada estourar entre 640 e 1279 px                                                                                     |
 | `diferenciais/pessoa.png` | Produto em corte e elementos filtrantes, no lugar da pessoa recortada: não há foto de equipe no material                                        |
-
-"Atendimento **somente** para indústrias": o briefing pede "exclusivo" no aviso do hero e proíbe a mesma palavra em qualquer texto da página. Valeu a proibição.
 
 ### Chat e formulário na Vercel
 
 Os dois shortcodes dependem do plugin de atendimento do WordPress. Na Vercel ele não roda, e o visitante veria o texto do shortcode. Por isso `src/pages/index.astro` escolhe pela variável `VERCEL`, que só existe na build da Vercel:
 
-| Build                       | Coluna do chat                    | Seção de cotação                               |
+| Build                       | Chat, abaixo dos cards do topo    | Seção de cotação                               |
 | --------------------------- | --------------------------------- | ---------------------------------------------- |
-| Vercel                      | `provisorio/SeletorChat.astro`    | `provisorio/FormCotacao.astro` + `api/lead.js` |
+| Vercel                      | Nada                              | `provisorio/FormCotacao.astro` + `api/lead.js` |
 | Qualquer outra (`wp-build`) | `[atendimento_chat id="default"]` | `[atendimento_form id="default-form"]`         |
 
 Os valores dos shortcodes são os padrões do plugin: o briefing não informou outros.
 
 ## Imagens
 
-| Arquivo em `src/assets`                   | Origem                                                                                                    |
-| ----------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `vitrine/produto-1, 2, 3, 5, 6, 7, 8.png` | Pacote do cliente: WS, OIL-X pré e pós, ACS, CDV, HDE-X e HDF                                             |
-| `vitrine/produto-4.png` (OVR)             | Catálogo Parker OIL-X publicado no site da PROFILTRO, recortado. O pacote não trazia foto do OVR          |
-| `vitrine/marca-1.png`                     | Pacote do cliente (logo Parker domnick hunter)                                                            |
-| `LOGO.png`                                | Catálogo em PDF do site da PROFILTRO, em resolução maior que a do pacote                                  |
-| `heroBg.png`                              | **Montagem:** produtos dos catálogos do site da PROFILTRO sobre foto de ambiente do mesmo site, desfocada |
-| `aplicacoes/aplicacao-1, 2, 4.png`        | **Montagem:** idem, com WS, OIL-X e secador, HDE-X e HDF                                                  |
-| `aplicacoes/aplicacao-3.png`              | Foto de linha de envase do site da PROFILTRO, só recortada                                                |
-| `diferenciais/cenario.jpg`                | Foto institucional do site da PROFILTRO, espelhada e em tom azul                                          |
-| `diferenciais/pessoa.png`                 | **Montagem:** OIL-X em corte e elementos, dos catálogos do site                                           |
-| `og.jpg`                                  | Imagem de compartilhamento feita com o banner, a logo e o título                                          |
+| Arquivo em `src/assets`                   | Origem                                                                                                               |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `vitrine/produto-1, 2, 3, 5, 6, 7, 8.png` | Pacote do cliente: WS, OIL-X pré e pós, ACS, CDV, HDE-X e HDF                                                        |
+| `vitrine/produto-4.png` (OVR)             | Catálogo Parker OIL-X publicado no site da PROFILTRO, recortado. O pacote não trazia foto do OVR                     |
+| `vitrine/marca-1.png`                     | Pacote do cliente (logo Parker domnick hunter)                                                                       |
+| `LOGO.png`                                | Catálogo em PDF do site da PROFILTRO, em resolução maior que a do pacote, recortado rente                            |
+| `heroBg.jpg`                              | **Ilustrativa:** ambiente da imagem de referência do topo, sem os produtos e os textos                               |
+| `heroProdutos.png`                        | **Montagem:** OIL-X, CDV e HDF dos catálogos do site da PROFILTRO, com sombra                                        |
+| `aplicacoes/aplicacao-1, 2, 4.png`        | **Montagem:** WS, OIL-X e secador, HDE-X e HDF dos catálogos do site sobre foto de ambiente do mesmo site, desfocada |
+| `aplicacoes/aplicacao-3.png`              | Foto de linha de envase do site da PROFILTRO, só recortada                                                           |
+| `diferenciais/cenario.jpg`                | Foto institucional do site da PROFILTRO, espelhada e em tom azul                                                     |
+| `diferenciais/pessoa.png`                 | **Montagem:** OIL-X em corte e elementos, dos catálogos do site                                                      |
+| `og.jpg`                                  | Imagem de compartilhamento, com a mesma arte e o mesmo título do topo                                                |
 
 As montagens são ilustrativas: não mostram uma instalação da PROFILTRO. Troque pelas fotos reais quando o cliente enviar.
 
@@ -122,11 +141,11 @@ As montagens são ilustrativas: não mostram uma instalação da PROFILTRO. Troq
 
 ## Estado da entrega
 
-- [x] Todas as imagens entregues (três cenas e o banner são montagens)
+- [x] Todas as imagens entregues (três cenas e os produtos do topo são montagens)
 - [x] `check:lp`, lint, prettier, tipos e as duas builds passam em 22/12/2026
 - [x] Padrão B2 versão `2.8.0`
 - [ ] Destino dos leads configurado
 
-Avisos aceitos no `check:lp`: a nota da tabela tem 108 caracteres (texto exato do briefing) e a logo é horizontal, fora da proporção 240×200 (o cabeçalho acompanha a proporção real).
+Aviso aceito no `check:lp`: a nota da tabela tem 108 caracteres (texto exato do briefing).
 
 `npm run ficha` e `npm run verify` usam a biblioteca `LP-STARTER-B2`, que não acompanha este repositório. Sem ela, rode as etapas do CI: `check:lp`, `lint`, `format:check` e `build`.

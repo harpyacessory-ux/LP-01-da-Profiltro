@@ -1,8 +1,7 @@
 ---
 /**
- * ESTRUTURA FIXA (PROMPT-PADRAO-LP 4.1.1). Não alterar layout, medidas ou ordem.
- * Muda só: logo (src/assets/LOGO.png), tagline (site.product) e vocabulário de CTA (content.cta).
- * Desvio desta LP: o CTA é link para #cotacao (docs/BRIEFING.md).
+ * Cabeçalho claro, pedido pelo responsável em 22/12/2026 (docs/BRIEFING.md, "Topo da página"). Substitui o
+ * cabeçalho navy da estrutura fixa do padrão: logo direto no branco, slogan e CTA azul à direita.
  */
 import { Image } from 'astro:assets'
 import logo from '../assets/LOGO.png'
@@ -10,38 +9,34 @@ import { site } from '../data/site'
 import { header, cta } from '../data/content'
 ---
 
-<header class="sticky top-0 z-50 bg-primary-dark-900">
-  <div class="mx-auto flex max-w-page items-center justify-between gap-3 px-4 py-3 sm:gap-6 sm:px-6 lg:px-10">
-    {/* 1. Logo em placa branca "pendurada" abaixo da barra */}
-    <a href="/" class="flex shrink-0 items-center self-start">
-      <span class="-mt-3 -mb-10 flex items-center rounded-b-xl bg-neutral-light px-3 pt-1.5 pb-1 shadow-[0_10px_24px_-10px_rgba(0,0,0,0.55)] sm:px-6 sm:pt-2 sm:pb-1.5">
-        <Image
-          src={logo}
-          alt={site.brand}
-          width={480}
-          height={204}
-          format="webp"
-          loading="eager"
-          fetchpriority="low"
-          decoding="async"
-          class="-mt-1 -mb-0.5 h-14 w-auto sm:-mt-2 sm:-mb-1 sm:h-24"
-        />
+<header class="sticky top-0 z-50 border-b border-brand-line bg-neutral-light">
+  <div class="mx-auto flex h-16 max-w-top items-center justify-between gap-4 px-6 sm:h-[76px] lg:px-10">
+    <a href="/" class="shrink-0">
+      <Image
+        src={logo}
+        alt={site.brand}
+        width={480}
+        format="webp"
+        loading="eager"
+        fetchpriority="low"
+        decoding="async"
+        class="h-9 w-auto sm:h-[52px] xl:h-[58px]"
+      />
+    </a>
+
+    <div class="flex items-center gap-6">
+      <span class="hidden font-sans text-[15px] font-semibold tracking-[0.08em] text-brand-navy uppercase md:block xl:text-[17px]">
+        {header.tagline}
       </span>
-    </a>
-
-    {/* 2. Tagline central (some no mobile) */}
-    <span class="hidden flex-1 text-center font-display text-[12px] font-extrabold tracking-[0.1em] text-balance text-neutral-light uppercase md:block lg:text-[14px] xl:text-[17px] xl:tracking-[0.14em]">
-      {header.tagline}
-    </span>
-
-    {/* 3. CTA laranja, uppercase, rótulo curto no mobile */}
-    <a
-      href="#cotacao"
-      data-cta="header-cta"
-      class="inline-flex shrink-0 items-center bg-accent-orange px-4 py-2 font-sans text-[11px] font-bold tracking-[0.04em] text-neutral-light uppercase transition-colors duration-200 hover:bg-accent-orange-dark sm:px-6 sm:py-2.5 sm:text-[13px] sm:tracking-[0.06em]"
-    >
-      <span class="sm:hidden">{cta.primaryShort}</span>
-      <span class="hidden sm:inline">{cta.primary}</span>
-    </a>
+      <span aria-hidden="true" class="hidden h-7 w-0.5 bg-brand-blue/70 md:block"></span>
+      <a
+        href="#cotacao"
+        data-cta="header-cta"
+        class="inline-flex shrink-0 items-center rounded-lg bg-brand-blue px-5 py-2.5 font-sans text-sm font-bold text-neutral-light transition-colors duration-200 hover:bg-brand-blue-dark sm:px-7 sm:py-3 sm:text-base"
+      >
+        <span class="sm:hidden">{cta.primaryShort}</span>
+        <span class="hidden sm:inline">{cta.primary}</span>
+      </a>
+    </div>
   </div>
 </header>

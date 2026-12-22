@@ -42,7 +42,7 @@ campanha:
     - 35 anos
     - atendem a todos os requisitos das normas internacionais
   areaAtendida: estado de São Paulo
-  onde: selo do hero, selo da cotação e texto da cotação
+  onde: provas do topo, selo da cotação e texto da cotação
   familias:
     - nome: produto
       termos:
@@ -87,21 +87,33 @@ conteudo:
   description: Filtro de ar comprimido Parker OIL-X, separador WS, carvão ativado e drenos Hyperdrain. Seleção técnica e cotação para indústrias de todo o estado de SP.
   hero:
     eyebrow: Filtração industrial em Jundiaí, SP
-    title: Filtro de ar comprimido e drenos Parker para a sua indústria
-    text: Separadores WS, filtros OIL-X pré e pós, carvão ativado e drenos Hyperdrain, com seleção técnica para a sua aplicação.
-    pill: Atendimento B2B
+    title: Filtro de ar comprimido e drenos para a sua indústria
+    text: Soluções Parker para filtração de ar comprimido, com seleção técnica para a sua aplicação.
+    publico: Atendimento B2B para indústrias
     points:
-      - icon: layers
-        line1: Soluções Parker
-        line2: OIL-X e Hyperdrain
       - icon: clock
         line1: 41 anos de
         line2: experiência acumulada
+      - icon: layers
+        line1: Soluções Parker
+        line2: OIL-X e Hyperdrain
       - icon: pin
         line1: Atendimento em
         line2: todo o estado de SP
     ctaSecundario: Enviar código do elemento
-    notice: Atendimento somente para indústrias. Não atendemos uso residencial nem automotivo.
+    necessidades:
+      titulo: O que você precisa resolver?
+      cartoes:
+        - texto: Água condensada na linha
+          interesse: Separador de condensado WS
+        - texto: Óleo, água e partículas
+          interesse: OIL-X pré-filtros
+        - texto: Vapor de óleo
+          interesse: OVR carvão ativado
+        - texto: Drenar o condensado
+          interesse: Drenos Hyperdrain
+        - texto: Repor elemento filtrante
+          interesse: Reposição de elemento filtrante
   quote:
     eyebrow: Solicite sua cotação
     title: Informe os dados da aplicação e solicite uma cotação técnica.
@@ -362,7 +374,9 @@ naoAplicado:
 
 ## O que foi decidido
 
-LP de produto para a campanha "01 Filtração e drenos", grupos Filtração e Drenos, com a palavra-chave `filtro ar comprimido` no H1 e no título da aba. A campanha roda só no estado de São Paulo, e a página diz isso no hero, no selo e no texto da cotação.
+LP de produto para a campanha "01 Filtração e drenos", grupos Filtração e Drenos, com a palavra-chave `filtro ar comprimido` no H1 e no título da aba. A campanha roda só no estado de São Paulo, e a página diz isso nas provas do topo, no selo e no texto da cotação.
+
+O topo (cabeçalho, hero, provas e necessidades) segue a imagem enviada pelo responsável em 22/12/2026, que prevalece sobre a copy do briefing nesse trecho. Ver `docs/BRIEFING.md`, "Topo da página".
 
 A fase de oferta usa dois blocos: a vitrine com os 8 itens nos 2 grupos e a tabela técnica do OIL-X. A regra automática escolheria só um por fase; os dois entram porque a tabela é a única que responde à família de reposição. O mesmo vale para a autoridade, com perguntas frequentes e diferenciais.
 

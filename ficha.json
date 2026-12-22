@@ -1,6 +1,6 @@
 {
   "ficha": 1,
-  "gerado": "2026-12-22T13:58:18.767Z",
+  "gerado": "2026-12-22T15:01:10.893Z",
   "origem": "docs/FICHA-LP.md",
   "padrao": "2.8.0",
   "cliente": "PROFILTRO",
@@ -51,7 +51,7 @@
     ],
     "mainKeyword": "filtro ar comprimido",
     "areaAtendida": "estado de São Paulo",
-    "onde": "selo do hero, selo da cotação e texto da cotação",
+    "onde": "provas do topo, selo da cotação e texto da cotação",
     "familias": [
       {
         "nome": "produto",
@@ -136,19 +136,19 @@
     "description": "Filtro de ar comprimido Parker OIL-X, separador WS, carvão ativado e drenos Hyperdrain. Seleção técnica e cotação para indústrias de todo o estado de SP.",
     "hero": {
       "eyebrow": "Filtração industrial em Jundiaí, SP",
-      "title": "Filtro de ar comprimido e drenos Parker para a sua indústria",
-      "text": "Separadores WS, filtros OIL-X pré e pós, carvão ativado e drenos Hyperdrain, com seleção técnica para a sua aplicação.",
-      "pill": "Atendimento B2B",
+      "title": "Filtro de ar comprimido e drenos para a sua indústria",
+      "text": "Soluções Parker para filtração de ar comprimido, com seleção técnica para a sua aplicação.",
+      "publico": "Atendimento B2B para indústrias",
       "points": [
-        {
-          "icon": "layers",
-          "line1": "Soluções Parker",
-          "line2": "OIL-X e Hyperdrain"
-        },
         {
           "icon": "clock",
           "line1": "41 anos de",
           "line2": "experiência acumulada"
+        },
+        {
+          "icon": "layers",
+          "line1": "Soluções Parker",
+          "line2": "OIL-X e Hyperdrain"
         },
         {
           "icon": "pin",
@@ -157,7 +157,31 @@
         }
       ],
       "ctaSecundario": "Enviar código do elemento",
-      "notice": "Atendimento somente para indústrias. Não atendemos uso residencial nem automotivo."
+      "necessidades": {
+        "titulo": "O que você precisa resolver?",
+        "cartoes": [
+          {
+            "texto": "Água condensada na linha",
+            "interesse": "Separador de condensado WS"
+          },
+          {
+            "texto": "Óleo, água e partículas",
+            "interesse": "OIL-X pré-filtros"
+          },
+          {
+            "texto": "Vapor de óleo",
+            "interesse": "OVR carvão ativado"
+          },
+          {
+            "texto": "Drenar o condensado",
+            "interesse": "Drenos Hyperdrain"
+          },
+          {
+            "texto": "Repor elemento filtrante",
+            "interesse": "Reposição de elemento filtrante"
+          }
+        ]
+      }
     },
     "quote": {
       "eyebrow": "Solicite sua cotação",

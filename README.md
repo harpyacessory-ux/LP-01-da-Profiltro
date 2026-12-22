@@ -10,7 +10,7 @@ Segue o padrão B2 LP Starter 2.8.0 (Astro 7 e Tailwind 4). O que se afasta do p
 
 **O formulário ainda não entrega leads.** Escolha um caminho:
 
-- **WordPress:** publique a branch `wp-build` com o plugin B2 LP Publisher. O chat e o formulário passam a ser os shortcodes do plugin de atendimento.
+- **WordPress:** publique a branch `wp-build` com o plugin B2 LP Publisher. O formulário passa a ser o do plugin de atendimento, e o chat aparece abaixo dos cards do topo.
 - **Vercel:** crie a variável `LEAD_WEBHOOK_URL` com o endereço que recebe os leads (CRM, Make, n8n ou Zapier) e publique de novo.
 
 Sem isso, quem envia o formulário vê um aviso de falha e um link para a página de contato da PROFILTRO.
@@ -41,21 +41,21 @@ O caminho planejado na campanha, `/filtracao-drenos`, abre a mesma página.
 
 ## Medição
 
-- `data-cta` identifica cada botão e card (`header-cta`, `hero-primary`, `vitrine-ws`, `aplicacoes-drenagem`…).
+- `data-cta` identifica cada botão e card (`header-cta`, `hero-primary`, `hero-necessidade-vapor`, `vitrine-ws`, `aplicacoes-drenagem`…).
 - `data-interesse` é o produto que o clique deixa selecionado no formulário.
 - `lead_enviado` entra no `dataLayer` só depois que o servidor confirma a entrega. Use este evento como conversão.
 
 ## Onde mexer
 
-| O quê                                        | Onde                                                                 |
-| -------------------------------------------- | -------------------------------------------------------------------- |
-| Textos do hero, da cotação e dos botões      | `src/data/content.ts`                                                |
-| Textos de cada seção                         | `src/data/sections/<seção>.ts`                                       |
-| Marca, endereço, URL, campanha e shortcodes  | `src/data/site.ts`                                                   |
-| Imagens                                      | `src/assets/`                                                        |
-| Cores e fonte                                | `src/styles/global.css`                                              |
-| Chat e formulário provisórios (só na Vercel) | `src/components/provisorio/` e `api/lead.js`                         |
-| Ordem das seções                             | `src/pages/index.astro` e `lp.manifest.json`, que precisam coincidir |
+| O quê                                       | Onde                                                                 |
+| ------------------------------------------- | -------------------------------------------------------------------- |
+| Textos do topo, da cotação e dos botões     | `src/data/content.ts`                                                |
+| Textos de cada seção                        | `src/data/sections/<seção>.ts`                                       |
+| Marca, endereço, URL, campanha e shortcodes | `src/data/site.ts`                                                   |
+| Imagens                                     | `src/assets/`                                                        |
+| Cores e fonte                               | `src/styles/global.css`                                              |
+| Formulário provisório (só na Vercel)        | `src/components/provisorio/` e `api/lead.js`                         |
+| Ordem das seções                            | `src/pages/index.astro` e `lp.manifest.json`, que precisam coincidir |
 
 `npm run compose` regrava `src/pages/index.astro` e `lp.manifest.json` e desfaz os ajustes desta LP. Guarde os dois antes de usar.
 

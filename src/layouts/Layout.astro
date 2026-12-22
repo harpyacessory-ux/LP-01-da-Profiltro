@@ -23,7 +23,7 @@ const { title = defaultTitle, description = defaultDescription } = Astro.props
 // baixa a foto duas vezes.
 const heroPreload = await getImage({
   src: hero.banner.src,
-  widths: [640, 1024, 1536, 1981],
+  widths: [640, 960, 1280, 1920],
   format: 'avif',
 })
 const ogLogo = await getImage({ src: logoImg, width: 512, format: 'webp' })
@@ -82,7 +82,7 @@ const jsonLd = {
       as="image"
       type="image/avif"
       imagesrcset={heroPreload.srcSet.attribute}
-      imagesizes="(min-width: 1024px) 1700px, 100vw"
+      imagesizes="(min-width: 1024px) 60vw, 100vw"
       fetchpriority="high"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

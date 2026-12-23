@@ -21,13 +21,26 @@ const arcs = Array.from({ length: 11 }, (_, i) => {
 }).join('')
 ---
 
-<section id="aplicacoes" class="relative overflow-hidden bg-neutral-light pt-14 pb-11 sm:pt-16">
-  <div class="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
-    <svg class="absolute top-0 left-0 w-[19rem]" viewBox="0 0 304 120" fill="none">
-      <path d="M0 0V74C70 74 146 45 190 0Z" fill="url(#aplicacoes-canto)"></path>
+<section
+  id="aplicacoes"
+  class="seam-start overflow-hidden bg-neutral-light pt-[calc(var(--spacing-seam)+3.5rem)] pb-11 sm:pt-[calc(var(--spacing-seam)+4rem)]"
+>
+  <div
+    class="pointer-events-none absolute inset-x-0 top-seam bottom-0 hidden lg:block"
+    aria-hidden="true"
+  >
+    <svg class="absolute top-0 left-0 w-[19rem] overflow-visible" viewBox="0 0 304 120" fill="none">
+      <path d="M0 -100V74C70 74 146 45 190 0V-100Z" fill="url(#aplicacoes-canto)"></path>
       <path d={arcs} stroke="#e1eaf8"></path>
       <defs>
-        <linearGradient id="aplicacoes-canto" x2="1" y2="1">
+        <linearGradient
+          id="aplicacoes-canto"
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="0"
+          x2="190"
+          y2="74"
+        >
           <stop stop-color="#edf4fd"></stop>
           <stop offset="1" stop-color="#edf4fd" stop-opacity="0"></stop>
         </linearGradient>

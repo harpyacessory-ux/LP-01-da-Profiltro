@@ -18,6 +18,17 @@ import { why } from '@data/sections/diferenciais'
 const curva = 'M.304 0C.228 .035 0 .233 0 .539C0 .681 .131 1 .449 1C.647 1 .82 .902 1 .76'
 const curvaMobile = 'M0 .21C.2 .07 .5 .03 1 .07'
 
+/**
+ * No desktop a foto começa por trás das perguntas, que terminam em curva: a parte de cima só aparece no canto
+ * direito. As curvas descem esse tanto para continuarem no mesmo lugar da parte visível.
+ */
+const subida = 0.11
+const desce = (d: string) =>
+  d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x: string, y: string) => {
+    return `${x} ${(subida + (1 - subida) * Number(y)).toFixed(4)}`
+  })
+const curvaDesktop = desce(curva).replace('M', 'M.6 0L')
+
 /** Feixe de linhas do rodapé: da primeira à última, cada ponto anda um pouco entre estas duas. */
 const primeira = [
   0, 559, 100, 598, 215, 645, 318, 645, 390, 645, 459, 605, 534, 555, 609, 505, 675, 474, 750, 474,
@@ -33,17 +44,17 @@ const feixe = Array.from({ length: 10 }, (_, i) => {
 })
 ---
 
-<section id="diferenciais" class="relative">
+<section id="diferenciais" class="relative -scroll-mt-seam">
   <svg width="0" height="0" class="absolute" aria-hidden="true">
     <clipPath id="why-curva" clipPathUnits="objectBoundingBox">
-      <path d={`${curva}L1 0Z`}></path>
+      <path d={`${curvaDesktop}L1 0Z`}></path>
     </clipPath>
     <clipPath id="why-curva-mobile" clipPathUnits="objectBoundingBox">
       <path d={`${curvaMobile}L1 1L0 1Z`}></path>
     </clipPath>
   </svg>
 
-  <div class="why-stage relative overflow-hidden">
+  <div class="why-stage seam-start seam-end z-[1] overflow-hidden">
     <span aria-hidden="true" class="why-dots why-dots--top"></span>
     <svg
       class="why-lines pointer-events-none absolute bottom-0 left-0 hidden lg:block"
@@ -145,10 +156,15 @@ const feixe = Array.from({ length: 10 }, (_, i) => {
             <stop offset="1" stop-color="#73b9fc"></stop>
           </linearGradient>
         </defs>
-        <path d="M.136 0C.127 .026 .045 .182 .002 .48L.35 .4L.35 0Z" fill="url(#why-azul-1)"></path>
-        <path d="M.449 1L.449 .8L1 .6L1 1Z" fill="url(#why-azul-2)"></path>
         <path
-          d="M.003 .466C-.007 .51 -.012 .55 -.012 .606C-.012 .811 .135 .971 .336 .976L.336 .6Z"
+          d={desce('M.136 0C.127 .026 .045 .182 .002 .48L.35 .4L.35 -.12L.18 -.12Z')}
+          fill="url(#why-azul-1)"
+        ></path>
+        <path d={desce('M.449 1L.449 .8L1 .6L1 1Z')} fill="url(#why-azul-2)"></path>
+        <path
+          d={desce(
+            'M.003 .466C-.007 .51 -.012 .55 -.012 .606C-.012 .811 .135 .971 .336 .976L.336 .6Z',
+          )}
           fill="url(#why-claro)"
           fill-opacity="0.55"
         ></path>
@@ -177,7 +193,7 @@ const feixe = Array.from({ length: 10 }, (_, i) => {
           fallbackFormat="webp"
           loading="lazy"
           decoding="async"
-          class="absolute bottom-0 left-1/2 h-[90%] w-auto max-w-none -translate-x-1/2 lg:left-[52.6%] lg:h-[94%]"
+          class="absolute bottom-0 left-1/2 h-[90%] w-auto max-w-none -translate-x-1/2 lg:left-[52.6%] lg:h-[calc((100%-var(--spacing-seam))*0.94)]"
           pictureAttributes={{ class: 'contents' }}
         />
       </div>
@@ -192,13 +208,13 @@ const feixe = Array.from({ length: 10 }, (_, i) => {
         aria-hidden="true"
       >
         <path d={curvaMobile} vector-effect="non-scaling-stroke" class="lg:hidden"></path>
-        <path d={curva} vector-effect="non-scaling-stroke" class="hidden lg:block"></path>
+        <path d={curvaDesktop} vector-effect="non-scaling-stroke" class="hidden lg:block"></path>
       </svg>
     </div>
   </div>
 
   {/* Os cinco diferenciais: lista com linhas no celular, colunas a partir de 1024 px */}
-  <div class="bg-linear-to-r from-[#f1f7fd] to-[#eef4fb]">
+  <div class="seam-start bg-[linear-gradient(180deg,transparent_45%,#eef5fd),linear-gradient(90deg,#f1f7fd,#eef4fb)]">
     <ul class="mx-auto grid max-w-top px-6 pt-3 pb-6 lg:grid-cols-[255fr_277fr_284fr_287fr_257fr] lg:px-10 lg:pt-9 lg:pb-12">
       {why.reasons.map((reason) => (
         <li class="grid grid-cols-[2rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 border-[#c8d5e6] py-4 not-first:border-t sm:grid-cols-[2rem_minmax(0,2fr)_minmax(0,3fr)] sm:gap-x-5 lg:grid-cols-[auto_minmax(0,1fr)] lg:content-start lg:gap-x-[clamp(0.75rem,1.8vw,1.6rem)] lg:gap-y-3.5 lg:pt-0 lg:pr-2.5 xl:pr-4 lg:pb-2.5 lg:not-first:border-t-0 lg:not-first:border-l lg:not-first:pl-[clamp(1rem,2.6vw,2.4rem)]">
@@ -250,7 +266,7 @@ const feixe = Array.from({ length: 10 }, (_, i) => {
     }
 
     .why-dots--top {
-      top: 0.75rem;
+      top: calc(var(--spacing-seam) + 0.75rem);
       left: calc(50% - clamp(10.5rem, 16.3vw, 15.35rem));
       width: 11.8rem;
       height: 4.9rem;
@@ -261,8 +277,8 @@ const feixe = Array.from({ length: 10 }, (_, i) => {
     }
 
     .why-dots--bottom {
-      right: 1rem;
-      bottom: 0.75rem;
+      right: 2.25rem;
+      bottom: 2.25rem;
       width: 7rem;
       height: 4.3rem;
       color: #58b2f6;

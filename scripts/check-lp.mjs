@@ -208,7 +208,7 @@ for (const f of astroFiles) {
       '<slot name="shortcode">',
     ],
     'Footer.astro': [
-      '<footer class="bg-primary-dark">',
+      '<footer class="seam-start bg-primary-dark">',
       'getFullYear()',
       '<address',
       'noopener noreferrer',

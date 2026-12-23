@@ -20,7 +20,7 @@ const contorno = 'M.2 0C.1 .16 0 .35 0 .555C0 .73 .075 .9 .2 1M.576 1C.8 .89 .95
 const curvaMobile = 'M0 .17C.2 .04 .5 0 1 .03L1 1L0 1Z'
 ---
 
-<section class="hero relative overflow-hidden" data-hero>
+<section class="hero seam-end z-[2] overflow-hidden" data-hero>
   <svg width="0" height="0" class="absolute" aria-hidden="true">
     <clipPath id="hero-curva" clipPathUnits="objectBoundingBox">
       <path d={curva}></path>
@@ -187,7 +187,7 @@ const curvaMobile = 'M0 .17C.2 .04 .5 0 1 .03L1 1L0 1Z'
 </section>
 
 {/* Provas */}
-<div class="border-y border-brand-line bg-gradient-to-r from-[#e9f1fa] to-[#e2ebf7]">
+<div class="seam-start seam-end z-[1] bg-gradient-to-r from-[#e9f1fa] to-[#e2ebf7]">
   <ul class="mx-auto grid max-w-top px-6 md:grid-cols-3 lg:px-10">
     {hero.points.map((point) => (
       <li class="hero-point relative flex items-center gap-5 py-3.5 md:justify-center md:gap-3 md:py-5 lg:gap-4 xl:gap-6">
@@ -205,7 +205,7 @@ const curvaMobile = 'M0 .17C.2 .04 .5 0 1 .03L1 1L0 1Z'
 </div>
 
 {/* Necessidades: cada cartão abre a cotação com o produto já escolhido */}
-<section class="bg-neutral-light" aria-labelledby="necessidades-titulo">
+<section class="seam-start bg-neutral-light" aria-labelledby="necessidades-titulo">
   <div class="mx-auto max-w-top px-6 pt-9 pb-2 lg:px-10">
     <div class="flex items-center gap-8">
       <h2

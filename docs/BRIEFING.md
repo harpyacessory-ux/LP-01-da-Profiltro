@@ -112,7 +112,7 @@ Três pontos não copiam a imagem, de propósito:
 - os produtos são as fotos reais, com a marca Parker, que a imagem apagou;
 - o risco claro sobre o botão das perguntas não entrou.
 
-As ondas da base se dissolvem no fundo claro dos diferenciais, que vêm logo abaixo. Na imagem elas terminam retas, porque a seção seguinte não aparece.
+As ondas da base se dissolvem antes da emenda com os diferenciais. Na imagem elas terminam retas, porque a seção seguinte não aparece.
 
 ## Diferenciais
 
@@ -140,6 +140,14 @@ A última imagem de 22/12/2026 fecha a página. Vale a mesma regra: a imagem pre
 Dois erros de escrita da imagem não entraram: "Moutran" continua "Moutram", como no briefing, no site do cliente e nos Correios, e "Líquídos" continua "Líquidos".
 
 No WordPress, o formulário do plugin entra dentro do cartão branco. Se ele trouxer fundo ou borda próprios, desligue no plugin, para não ficar um cartão dentro do outro.
+
+## Emendas entre as seções
+
+Também em 22/12/2026, o responsável pediu as divisórias arredondadas, com uma imagem de referência. Cada seção termina com os cantos de baixo em curva (88 px em uma tela de 1900 px, 36 px no celular), e a seguinte sobe por trás dela para o fundo aparecer nos cantos.
+
+Valem para as sete emendas visíveis: topo, provas, vitrine, tabela, perguntas, foto dos diferenciais e cotação. Onde o fundo é o mesmo dos dois lados não há divisória, e o cabeçalho continua reto porque fica fixo na rolagem.
+
+Para criar outra: `seam-end` e um `z-index` maior na seção de cima; `seam-start` na de baixo. O raio é o `--spacing-seam`, em `src/styles/global.css`.
 
 ## Desvios do padrão
 

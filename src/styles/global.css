@@ -35,6 +35,10 @@
   /* O topo claro é mais largo que as seções, como na imagem de referência. */
   --container-top: 1440px;
 
+  /* Raio das emendas em curva entre as seções: 88 px em uma tela de 1900 px, como na imagem de referência. */
+  --spacing-seam: clamp(2.25rem, 4.6vw, 5.5rem);
+  --radius-seam: var(--spacing-seam);
+
   /* Uma única família para títulos e corpo; o peso e o tracking fazem a hierarquia. */
   --font-display: 'Manrope', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
@@ -93,6 +97,37 @@
       var(--color-primary-dark) 50%,
       var(--color-primary-dark-900) 100%
     );
+}
+
+/*
+ * Emenda em curva entre duas seções. A de cima (`seam-end`) termina com os cantos de baixo arredondados; a de
+ * baixo (`seam-start`) sobe por trás dela, para o fundo aparecer nos cantos, e recebe a sombra da curva.
+ * A de cima precisa de `z-index` maior. Quem tem respiro próprio no topo soma `--spacing-seam` a ele.
+ */
+@utility seam-end {
+  position: relative;
+  border-bottom-right-radius: var(--radius-seam);
+  border-bottom-left-radius: var(--radius-seam);
+}
+
+@utility seam-start {
+  position: relative;
+  isolation: isolate;
+  margin-top: calc(var(--spacing-seam) * -1);
+  padding-top: var(--spacing-seam);
+  scroll-margin-top: calc(var(--spacing-seam) * -1);
+
+  /* A mesma curva da seção de cima, escondida atrás dela: só a sombra aparece. */
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: var(--spacing-seam);
+    border-radius: 0 0 var(--radius-seam) var(--radius-seam);
+    box-shadow: 0 0.5rem 2.25rem -0.25rem rgb(2 56 118 / 0.14);
+    pointer-events: none;
+  }
 }
 
 /* Malha de blueprint esmaecida nas bordas, usada sobre navy. */

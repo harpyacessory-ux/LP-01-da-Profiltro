@@ -26,16 +26,17 @@ As duas exigem nova publicação para valer.
 
 ## Âncoras para sitelinks e URLs finais
 
-| Destino              | Âncora            |
-| -------------------- | ----------------- |
-| Todas as soluções    | `#vitrine`        |
-| Grupo Filtração      | `#filtracao`      |
-| Grupo Drenos         | `#drenos`         |
-| Tabela OIL-X         | `#especificacoes` |
-| Dados para a cotação | `#identificar`    |
-| Aplicações           | `#aplicacoes`     |
-| Perguntas            | `#perguntas`      |
-| Cotação              | `#cotacao`        |
+| Destino                | Âncora            |
+| ---------------------- | ----------------- |
+| Todas as soluções      | `#vitrine`        |
+| Grupo Filtração        | `#filtracao`      |
+| Grupo Drenos           | `#drenos`         |
+| Elementos coalescentes | `#elementos`      |
+| Tabela OIL-X           | `#especificacoes` |
+| Dados para a cotação   | `#identificar`    |
+| Aplicações             | `#aplicacoes`     |
+| Perguntas              | `#perguntas`      |
+| Cotação                | `#cotacao`        |
 
 O caminho planejado na campanha, `/filtracao-drenos`, abre a mesma página.
 

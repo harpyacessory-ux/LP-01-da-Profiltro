@@ -550,7 +550,7 @@ const FIXED_ASSET_SPECS = [
   // Topo claro desta LP: logo horizontal, foto 16:9 e produtos recortados em camada própria.
   { dir: '.', match: 'LOGO', width: 480, height: 135, alpha: true },
   { dir: '.', match: 'heroBg', width: 1920, height: 1080, alpha: false },
-  { dir: '.', match: 'heroProdutos', width: 860, height: 1080, alpha: true },
+  { dir: '.', match: 'heroProdutos', width: 1254, height: 1254, alpha: true },
   { dir: 'brands', width: 400, height: 160, alpha: null },
 ]
 

@@ -138,6 +138,9 @@ blocos:
       - id: oil-x
         label: Filtração OIL-X
         text: Controle de óleo, água e partículas conforme a aplicação.
+      - id: elementos
+        label: Elementos Coalescentes
+        text: Para todos os modelos Parker domnick hunter.
       - id: hyperdrain
         label: Drenos Hyperdrain
         text: Drenagem de condensado conforme a instalação.

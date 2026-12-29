@@ -43,3 +43,5 @@ docs/briefing-cliente/*
 # material interno do cliente (briefing e originais): este repositório é público
 LP01-Profiltro-*.md
 LP01-Profiltro-*.zip
+# arquivos recebidos por mensagem: o que a página usa está em src/assets
+WhatsApp *

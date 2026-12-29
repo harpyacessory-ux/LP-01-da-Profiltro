@@ -2,10 +2,15 @@
  * Dados da seção "Vitrine de produtos" (biblioteca B2, fase: oferta).
  *
  * Fotos recortadas rente ao produto, com fundo transparente: o cartão ajusta cada uma pela base.
- * O primeiro grupo vira o cabeçalho da grade; os seguintes, um cartão azul antes dos seus produtos.
+ * O primeiro grupo vira o cabeçalho da grade. Grupo com `photo` vira um cartão azul com a foto na base; sem
+ * `photo`, só os produtos entram, e a âncora do grupo fica no primeiro deles.
  */
+import type { ImageMetadata } from 'astro'
 import type { Photo } from '@data/types'
 
+import elementos from '@assets/vitrine/elementos.png'
+import videoCapa from '@assets/vitrine/instalacao-oil-x.jpg'
+import videoOilX from '@assets/vitrine/instalacao-oil-x.mp4'
 import produto1 from '@assets/vitrine/produto-1.png'
 import produto2 from '@assets/vitrine/produto-2.png'
 import produto3 from '@assets/vitrine/produto-3.png'
@@ -23,6 +28,18 @@ export interface ShowcaseGroup {
   text: string
   /** Âncora do grupo, para sitelinks e URL final por grupo de anúncio. */
   anchor: string
+  /** Foto larga na base do cartão azul. */
+  photo?: Photo
+  /** Vai para o campo "Interesse" do formulário. Vazio usa o nome do grupo. */
+  interesse?: string
+}
+
+/** Vídeo ao lado do título: sem som, em repetição, com controles. */
+export interface ShowcaseVideo {
+  src: string
+  poster: ImageMetadata
+  /** Descrição para leitor de tela. */
+  label: string
 }
 
 export interface ShowcaseItem {
@@ -42,12 +59,25 @@ export const showcase = {
   eyebrow: 'Soluções Parker',
   title: 'Filtros e drenos Parker para ar comprimido',
   text: 'Separadores, filtros coalescentes, carvão ativado e drenos de condensado para tratar o ar da saída do compressor ao ponto de uso.',
+  video: {
+    src: videoOilX,
+    poster: videoCapa,
+    label: 'Animação da Parker: instalação do sistema OIL-X e troca do elemento filtrante',
+  },
   groups: [
     {
       id: 'oil-x',
       label: 'Filtração OIL-X',
       text: 'Controle de óleo, água e partículas conforme a aplicação.',
       anchor: 'filtracao',
+    },
+    {
+      id: 'elementos',
+      label: 'Elementos Coalescentes',
+      text: 'Para todos os modelos Parker domnick hunter.',
+      anchor: 'elementos',
+      photo: { src: elementos, alt: 'Fileira de elementos filtrantes de vários tamanhos e cores' },
+      interesse: 'Elementos coalescentes',
     },
     {
       id: 'hyperdrain',
@@ -129,6 +159,7 @@ export const showcase = {
   eyebrow: string
   title: string
   text: string
+  video: ShowcaseVideo
   groups: readonly ShowcaseGroup[]
   items: readonly ShowcaseItem[]
 }

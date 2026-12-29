@@ -76,9 +76,24 @@ No mesmo dia, o responsável enviou a imagem da vitrine. Vale a mesma regra do t
 | Sem a logo Parker domnick hunter                                    | Logo ao lado do nome de cada grupo (briefing)                 |
 | Título maior e detalhes em azul                                     | Detalhes em laranja                                           |
 
-A imagem termina no card azul e não mostra os três drenos. Eles seguem na linha de baixo, no mesmo estilo, porque são um dos dois grupos de anúncio. A âncora `#drenos` para no card azul. As fotos são as reais, e não as redesenhadas da imagem.
+A imagem termina no card azul e não mostra os três drenos. Eles seguem na linha de baixo, no mesmo estilo, porque são um dos dois grupos de anúncio. A âncora `#drenos` para no primeiro deles. As fotos são as reais, e não as redesenhadas da imagem.
 
 O título usa `accent="blue"` em `SectionHeader` e `Eyebrow`.
+
+### Alterações de 29/12/2026
+
+O cliente pediu três mudanças, com foto e vídeo enviados por ele:
+
+| Onde              | Agora                                                                                                   | Antes                          |
+| ----------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| Ao lado do título | Vídeo da Parker: instalação do OIL-X e troca do elemento                                                | Malha de pontos e linhas       |
+| Card azul         | "Elementos Coalescentes: para todos os modelos Parker domnick hunter", com a foto dos elementos na base | "Drenos Hyperdrain"            |
+| Foto do topo      | Filtros, drenos e fileira de elementos                                                                  | Filtros e drenos dos catálogos |
+
+- O vídeo não tem som, começa quando aparece na tela e repete. Só é baixado nessa hora. Quem pausa não o vê voltar sozinho, e quem pede menos movimento no sistema vê só a capa.
+- As duas fotos vieram com fundo cinza. Foram recortadas, e o chão do ambiente do topo subiu para a fileira de elementos ficar apoiada nele.
+- O card novo preenche "Elementos coalescentes" no "Interesse". "Drenos Hyperdrain" continua na lista, pelo card "Drenar o condensado" do topo.
+- Os textos dentro do vídeo estão em inglês.
 
 ## Tabela e dados para a cotação
 
@@ -189,8 +204,10 @@ Os valores dos shortcodes são os padrões do plugin: o briefing não informou o
 | `vitrine/produto-1, 2, 3, 5, 6, 7, 8.png` | Pacote do cliente, recortadas rente: WS, OIL-X pré e pós, ACS, CDV, HDE-X e HDF                                                                   |
 | `vitrine/produto-4.png` (OVR)             | Catálogo Parker OIL-X publicado no site da PROFILTRO, recortado. O pacote não trazia foto do OVR                                                  |
 | `LOGO.png`                                | Catálogo em PDF do site da PROFILTRO, em resolução maior que a do pacote, recortado rente                                                         |
-| `heroBg.jpg`                              | **Ilustrativa:** ambiente da imagem de referência do topo, sem os produtos e os textos                                                            |
-| `heroProdutos.png`                        | **Montagem:** OIL-X, CDV e HDF dos catálogos do site da PROFILTRO, com sombra                                                                     |
+| `heroBg.jpg`                              | **Ilustrativa:** ambiente da imagem de referência do topo, sem os produtos e os textos, com o chão mais alto                                      |
+| `heroProdutos.png`                        | Foto enviada pelo cliente em 29/12/2026, recortada, com a sombra e o reflexo originais                                                            |
+| `vitrine/elementos.png`                   | Foto dos elementos enviada pelo cliente em 29/12/2026, recortada                                                                                  |
+| `vitrine/instalacao-oil-x.mp4` e `.jpg`   | Animação da Parker enviada pelo cliente em 29/12/2026 (640×360, 2min08), recomprimida, e um quadro dela como capa                                 |
 | `aplicacoes/aplicacao-1, 2, 4.png`        | **Montagem:** WS, OIL-X e secador, HDE-X e HDF dos catálogos do site da PROFILTRO, com sombra, sobre o ambiente desfocado da imagem de referência |
 | `aplicacoes/aplicacao-3.png`              | Foto de linha de envase do site da PROFILTRO, só recortada                                                                                        |
 | `diferenciais/cenario.jpg`                | **Ilustrativa:** ambiente da imagem de referência dos diferenciais, sem os produtos                                                               |

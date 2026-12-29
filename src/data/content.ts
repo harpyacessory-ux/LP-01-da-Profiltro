@@ -71,7 +71,7 @@ export const hero = {
   banner: { src: heroBg, alt: 'Tubulação de ar comprimido em ambiente industrial' },
   products: {
     src: heroProdutos,
-    alt: 'Filtros Parker OIL-X e drenos de condensado CDV e HDF',
+    alt: 'Filtros Parker OIL-X, elementos coalescentes e drenos de condensado CDV e HDF',
   },
   points: [
     { icon: 'clock', line1: '41 anos de', line2: 'experiência acumulada' },
